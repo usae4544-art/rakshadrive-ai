@@ -33,9 +33,12 @@ let lastPeakResetMs = 0;
 let activePlan = null;
 let wakeLock = null;
 let pendingUpdateInfo = null;
-const APP_VERSION = '2.1.0';
+const APP_VERSION = '2.2.0';
 const GITHUB_REPO = 'usae4544-art/rakshadrive-ai';
 const eventLogs = [];
+const waveSamples = [];
+let latestGForce = 0;
+let latestXyz = { x: 0, y: 0, z: 0 };
 
 const $ = (id) => document.getElementById(id);
 
@@ -418,6 +421,22 @@ function renderNearbyDetailList(nearby) {
     .join('');
 }
 
+function updateGForceTelemetry(gForce, x = 0, y = 0, z = 0) {
+  latestGForce = gForce;
+  latestXyz = { x, y, z };
+  const now = Date.now();
+  if (gForce > peakG || now - lastPeakResetMs > 2000) {
+    peakG = gForce;
+    lastPeakResetMs = now;
+  }
+
+  $('gForceValue').textContent = `${peakG.toFixed(2)}G / ${config.accidentThresholdG.toFixed(1)}G`;
+  const pct = Math.min(100, (peakG / config.accidentThresholdG) * 100);
+  const bar = $('gForceBar');
+  bar.style.width = `${pct}%`;
+  bar.style.backgroundColor = pct >= 100 ? '#ef4444' : pct >= 65 ? '#f59e0b' : '#34d399';
+}
+
 function attachMotionSensor() {
   if (motionAttached || typeof globalThis.DeviceMotionEvent === 'undefined') return;
   globalThis.addEventListener('devicemotion', (ev) => {
@@ -427,6 +446,7 @@ function attachMotionSensor() {
       ev.accelerationIncludingGravity,
       prevAccGravity
     );
+    const ag = ev.accelerationIncludingGravity || ev.acceleration;
     if (ev.accelerationIncludingGravity?.x != null) {
       prevAccGravity = {
         x: ev.accelerationIncludingGravity.x,
@@ -434,21 +454,10 @@ function attachMotionSensor() {
         z: ev.accelerationIncludingGravity.z,
       };
     }
-
-    const now = Date.now();
-    if (gForce > peakG || now - lastPeakResetMs > 2000) {
-      peakG = gForce;
-      lastPeakResetMs = now;
-    }
-
-    $('gForceValue').textContent = `${peakG.toFixed(2)}G / ${config.accidentThresholdG.toFixed(1)}G`;
-    const pct = Math.min(100, (peakG / config.accidentThresholdG) * 100);
-    const bar = $('gForceBar');
-    bar.style.width = `${pct}%`;
-    bar.style.backgroundColor = pct >= 100 ? '#ef4444' : pct >= 65 ? '#f59e0b' : '#10b981';
+    updateGForceTelemetry(gForce, ag?.x || 0, ag?.y || 0, ag?.z || 0);
 
     if (gForce >= config.accidentThresholdG) {
-      const events = machine.triggerAccident({ gForce, nowMs: now }, config);
+      const events = machine.triggerAccident({ gForce, nowMs: Date.now() }, config);
       handleStateEvents(events);
       updateStatusUI();
     }
@@ -549,6 +558,53 @@ function stopDriveGuard() {
   updateStatusUI();
 }
 
+function drawLiveTelemetryWave(eyeOpenVal, gForceVal, fireVal) {
+  const canvas = $('telemetryWaveCanvas');
+  if (!canvas) return;
+  if (canvas.clientWidth > 0 && canvas.width !== canvas.clientWidth) {
+    canvas.width = canvas.clientWidth;
+  }
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  waveSamples.push({
+    eye: Math.max(0, Math.min(1, eyeOpenVal)),
+    g: Math.max(0, Math.min(1, gForceVal / Math.max(1, config.accidentThresholdG))),
+    fire: Math.max(0, Math.min(1, fireVal)),
+  });
+  if (waveSamples.length > 90) waveSamples.shift();
+
+  const w = canvas.width;
+  const h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+
+  // Center baseline
+  ctx.strokeStyle = 'rgba(125, 211, 252, 0.14)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(0, h / 2);
+  ctx.lineTo(w, h / 2);
+  ctx.stroke();
+
+  const drawCurve = (getter, color) => {
+    if (waveSamples.length < 2) return;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    waveSamples.forEach((s, i) => {
+      const x = (i / 89) * w;
+      const y = h - 6 - getter(s) * (h - 12);
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+  };
+
+  drawCurve((s) => s.eye, '#34d399');
+  drawCurve((s) => s.g, '#38bdf8');
+  drawCurve((s) => s.fire, '#fb923c');
+}
+
 function runMonitoringTick() {
   const now = Date.now();
   const perfNow = performance.now();
@@ -566,6 +622,7 @@ function runMonitoringTick() {
     addLog('Personalized open-eye EAR baseline calibrated', 'info');
   }
 
+  const fpsSuffix = frame.fps ? ` • ${frame.fps} FPS` : '';
   if (frame.ready) {
     $('detectorModeChip').textContent =
       frame.engineMode === 'mediapipe'
@@ -574,7 +631,20 @@ function runMonitoringTick() {
           ? 'Virtual HUD Ready'
           : 'Built-in CV Tracker';
     $('earScoreChip').textContent =
-      frame.ear != null ? `EAR: ${frame.ear.toFixed(2)}` : `CV: ${Math.round(frame.contrastScore)}`;
+      (frame.ear != null ? `EAR: ${frame.ear.toFixed(2)}` : `CV: ${Math.round(frame.contrastScore)}`) + fpsSuffix;
+  }
+
+  const eyeOpenMetric = simEyes
+    ? 0.1
+    : frame.ear != null
+      ? Math.min(1, frame.ear / 0.34)
+      : frame.faceDetected
+        ? frame.eyesClosed ? 0.15 : 0.85
+        : 0.5;
+  drawLiveTelemetryWave(eyeOpenMetric, latestGForce, frame.fireConfidence || 0);
+  const xyzEl = $('accelXyzText');
+  if (xyzEl) {
+    xyzEl.textContent = `Eye: ${frame.eyesClosed || simEyes ? 'CLOSED' : 'OPEN'} • G XYZ: ${latestXyz.x.toFixed(1)}, ${latestXyz.y.toFixed(1)}, ${latestXyz.z.toFixed(1)} (${latestGForce.toFixed(2)}G) • Flame: ${Math.round((frame.fireConfidence || 0) * 100)}%`;
   }
 
   // PERCLOS 60s fatigue meter + yawn indicator
@@ -854,6 +924,7 @@ function bindEvents() {
 
   $('btnFlipCamera').addEventListener('click', async () => {
     vision.facingMode = vision.facingMode === 'user' ? 'environment' : 'user';
+    $('cameraWrap')?.classList.toggle('mirror', vision.facingMode === 'user');
     if (driveActive) {
       try {
         await vision.initCamera($('cameraVideo'), $('overlayCanvas'), vision.facingMode);
@@ -1134,6 +1205,11 @@ function refreshNativePermissionUI() {
 }
 
 function registerNativeCallbacks() {
+  globalThis.onNativeAccelSample = (gForce, x, y, z) => {
+    if (!driveActive || !config.enableAccidentDetector) return;
+    updateGForceTelemetry(Number(gForce) || 0, Number(x) || 0, Number(y) || 0, Number(z) || 0);
+  };
+
   globalThis.onNativeCrashImpact = (gForce) => {
     if (!driveActive || !config.enableAccidentDetector) return;
     const val = Number(gForce) || 0;
@@ -1210,6 +1286,13 @@ function init() {
   $('btnDismissUpdate')?.addEventListener('click', () => {
     $('updateBanner').classList.add('hidden');
   });
+
+  // Handle portrait/landscape rotation cleanly
+  const onRotate = () => {
+    vision.syncOverlaySize();
+  };
+  globalThis.addEventListener('orientationchange', onRotate);
+  globalThis.addEventListener('resize', onRotate);
 
   // Dismiss splash overlay smoothly after boot animation
   setTimeout(() => {

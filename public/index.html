@@ -10,6 +10,14 @@
   <link rel="stylesheet" href="./css/styles.css" />
 </head>
 <body>
+  <!-- Nova-Style Living Liquid Glass Backdrop Orbs -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="orb orb-cyan"></div>
+    <div class="orb orb-violet"></div>
+    <div class="orb orb-mint"></div>
+  </div>
+  <div class="ambient-grid" aria-hidden="true"></div>
+
   <!-- Animated Launch Splash -->
   <div id="splashOverlay" class="splash-overlay" aria-hidden="true">
     <div class="splash-logo-wrap">
@@ -98,13 +106,13 @@
             <h2 style="margin:0;" data-i18n="cameraTitle">Driver / Dash Vision HUD</h2>
             <span id="detectorModeChip" class="hud-chip">Standby</span>
           </div>
-          <div class="camera-wrap">
+          <div id="cameraWrap" class="camera-wrap mirror">
             <video id="cameraVideo" playsinline muted autoplay></video>
             <canvas id="overlayCanvas" width="640" height="480"></canvas>
             <div id="scanBeam" class="scan-beam"></div>
             <div class="camera-hud-badges">
               <span id="eyeStateChip" class="hud-chip">NO FACE</span>
-              <span id="earScoreChip" class="hud-chip">EAR: --</span>
+              <span id="earScoreChip" class="hud-chip">EAR: -- • -- FPS</span>
             </div>
           </div>
           <div class="btn-row mt-12">
@@ -201,6 +209,14 @@
             <div id="gpsCoordsText" style="font-size:13px;margin:6px 0;font-weight:650;">Waiting for GPS...</div>
             <div class="meta-sub" id="gpsAccuracyText">Enable location for nearby Police &amp; Fire</div>
           </div>
+        </div>
+
+        <div class="wave-telemetry-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;margin-bottom:4px;gap:8px;flex-wrap:wrap;">
+            <span>LIVE REAL-TIME TELEMETRY STREAM</span>
+            <span id="accelXyzText" class="meta-sub">Eye: -- • G-Force XYZ: 0.00, 0.00, 0.00 • Flame: 0%</span>
+          </div>
+          <canvas id="telemetryWaveCanvas" width="640" height="68"></canvas>
         </div>
 
         <div class="grid-2 mt-12">

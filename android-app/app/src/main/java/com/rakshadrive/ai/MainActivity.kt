@@ -32,10 +32,19 @@ class MainActivity : AppCompatActivity() {
 
     private val crashReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
-            if (intent?.action == SafetyForegroundService.ACTION_CRASH_IMPACT) {
+            val action = intent?.action ?: return
+            if (action == SafetyForegroundService.ACTION_CRASH_IMPACT) {
                 val gForce = intent.getDoubleExtra(SafetyForegroundService.EXTRA_G_FORCE, 0.0)
                 runOnUiThread {
                     webView.evaluateJavascript("window.onNativeCrashImpact && window.onNativeCrashImpact($gForce);", null)
+                }
+            } else if (action == SafetyForegroundService.ACTION_ACCEL_TELEMETRY) {
+                val gForce = intent.getDoubleExtra(SafetyForegroundService.EXTRA_G_FORCE, 0.0)
+                val ax = intent.getDoubleExtra(SafetyForegroundService.EXTRA_AX, 0.0)
+                val ay = intent.getDoubleExtra(SafetyForegroundService.EXTRA_AY, 0.0)
+                val az = intent.getDoubleExtra(SafetyForegroundService.EXTRA_AZ, 0.0)
+                runOnUiThread {
+                    webView.evaluateJavascript("window.onNativeAccelSample && window.onNativeAccelSample($gForce,$ax,$ay,$az);", null)
                 }
             }
         }
@@ -54,6 +63,7 @@ class MainActivity : AppCompatActivity() {
         requestSafetyPermissions()
 
         webView = WebView(this)
+        webView.setLayerType(android.view.View.LAYER_TYPE_HARDWARE, null)
         setContentView(webView)
 
         val settings: WebSettings = webView.settings
@@ -61,6 +71,10 @@ class MainActivity : AppCompatActivity() {
         settings.domStorageEnabled = true
         settings.allowFileAccess = true
         settings.allowContentAccess = true
+        @Suppress("DEPRECATION")
+        settings.allowFileAccessFromFileURLs = true
+        @Suppress("DEPRECATION")
+        settings.allowUniversalAccessFromFileURLs = true
         settings.mediaPlaybackRequiresUserGesture = false
         settings.setGeolocationEnabled(true)
 
@@ -109,7 +123,10 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        val filter = IntentFilter(SafetyForegroundService.ACTION_CRASH_IMPACT)
+        val filter = IntentFilter().apply {
+            addAction(SafetyForegroundService.ACTION_CRASH_IMPACT)
+            addAction(SafetyForegroundService.ACTION_ACCEL_TELEMETRY)
+        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             registerReceiver(crashReceiver, filter, RECEIVER_NOT_EXPORTED)
         } else {

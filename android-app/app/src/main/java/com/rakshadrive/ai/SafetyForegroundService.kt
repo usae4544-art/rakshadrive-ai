@@ -28,13 +28,18 @@ class SafetyForegroundService : Service(), SensorEventListener {
         const val CHANNEL_ID = "rakshadrive_monitor_channel"
         const val NOTIFICATION_ID = 1001
         const val ACTION_CRASH_IMPACT = "com.rakshadrive.ai.CRASH_IMPACT"
+        const val ACTION_ACCEL_TELEMETRY = "com.rakshadrive.ai.ACCEL_TELEMETRY"
         const val EXTRA_G_FORCE = "g_force"
+        const val EXTRA_AX = "ax"
+        const val EXTRA_AY = "ay"
+        const val EXTRA_AZ = "az"
     }
 
     private lateinit var sensorManager: SensorManager
     private var accelSensor: Sensor? = null
     private var wakeLock: PowerManager.WakeLock? = null
     private var lastImpactBroadcastAt = 0L
+    private var lastTelemetryAt = 0L
 
     override fun onCreate() {
         super.onCreate()
@@ -94,16 +99,26 @@ class SafetyForegroundService : Service(), SensorEventListener {
             abs(mag - 9.80665f) / 9.80665f
         }
 
-        if (gForce >= 3.5f) {
-            val now = System.currentTimeMillis()
-            if (now - lastImpactBroadcastAt > 3000L) {
-                lastImpactBroadcastAt = now
-                val broadcast = Intent(ACTION_CRASH_IMPACT).apply {
-                    setPackage(packageName)
-                    putExtra(EXTRA_G_FORCE, gForce.toDouble())
-                }
-                sendBroadcast(broadcast)
+        val now = System.currentTimeMillis()
+        if (now - lastTelemetryAt >= 100L) {
+            lastTelemetryAt = now
+            val telem = Intent(ACTION_ACCEL_TELEMETRY).apply {
+                setPackage(packageName)
+                putExtra(EXTRA_G_FORCE, gForce.toDouble())
+                putExtra(EXTRA_AX, x.toDouble())
+                putExtra(EXTRA_AY, y.toDouble())
+                putExtra(EXTRA_AZ, z.toDouble())
             }
+            sendBroadcast(telem)
+        }
+
+        if (gForce >= 3.5f && now - lastImpactBroadcastAt > 3000L) {
+            lastImpactBroadcastAt = now
+            val broadcast = Intent(ACTION_CRASH_IMPACT).apply {
+                setPackage(packageName)
+                putExtra(EXTRA_G_FORCE, gForce.toDouble())
+            }
+            sendBroadcast(broadcast)
         }
     }
 
@@ -139,7 +154,7 @@ class SafetyForegroundService : Service(), SensorEventListener {
         )
         return NotificationCompat.Builder(this, CHANNEL_ID)
             .setContentTitle("RakshaDrive AI Active")
-            .setContentText("Monitoring eyes, G-force crash & flame alerts")
+            .setContentText("Real-time eye, G-force crash & flame protection running")
             .setSmallIcon(R.mipmap.ic_launcher)
             .setOngoing(true)
             .setContentIntent(pi)

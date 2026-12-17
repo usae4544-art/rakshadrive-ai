@@ -274,12 +274,14 @@ export class VisionEngine {
     this.engineMode = 'cv-fallback'; // 'mediapipe' | 'cv-fallback' | 'virtual-hud'
     this.baselineEAR = null;
     this.baselineContrast = null;
+    this.autoCalibSamples = [];
     this.calibratingSamples = [];
     this.calibratingUntil = 0;
     this.prevFireLuma = null;
     this.fireSustainMs = 0;
     this.lastFrameMs = 0;
     this.perclosHistory = [];
+    this.fpsEma = 0;
   }
 
   async initCamera(videoEl, overlayCanvas, facingMode = this.facingMode) {
@@ -313,10 +315,23 @@ export class VisionEngine {
     this.video.srcObject = this.stream;
     await this.video.play();
     this.cameraReady = true;
+    this.autoCalibSamples = [];
+    this.syncOverlaySize();
 
     this.#tryLoadMediaPipe().catch(() => {
       this.engineMode = 'cv-fallback';
     });
+  }
+
+  syncOverlaySize() {
+    if (!this.overlayCanvas) return;
+    if (this.video && this.video.videoWidth > 0 && this.video.videoHeight > 0) {
+      this.overlayCanvas.width = this.video.videoWidth;
+      this.overlayCanvas.height = this.video.videoHeight;
+    } else if (this.overlayCanvas.clientWidth > 0 && this.overlayCanvas.clientHeight > 0) {
+      this.overlayCanvas.width = this.overlayCanvas.clientWidth;
+      this.overlayCanvas.height = this.overlayCanvas.clientHeight;
+    }
   }
 
   stopCamera() {
@@ -374,14 +389,16 @@ export class VisionEngine {
   }
 
   processFrame(config, nowPerfMs = performance.now(), simOptions = {}) {
-    const dt = this.lastFrameMs ? Math.max(0, Math.min(500, nowPerfMs - this.lastFrameMs)) : 33;
+    const dt = this.lastFrameMs ? Math.max(1, Math.min(500, nowPerfMs - this.lastFrameMs)) : 33;
     this.lastFrameMs = nowPerfMs;
+    const instFps = 1000 / dt;
+    this.fpsEma = this.fpsEma ? this.fpsEma * 0.85 + instFps * 0.15 : instFps;
     const nowWallMs = Date.now();
 
     const hasLiveVideo = Boolean(this.cameraReady && this.video && this.video.readyState >= 2 && this.workCtx);
 
     if (!hasLiveVideo) {
-      // Draw crisp interactive Virtual HUD Driver Avatar when camera isn't active
+      this.syncOverlaySize();
       this.#drawVirtualDriverHud({
         eyesClosed: Boolean(simOptions.simEyesClosed),
         simFire: Boolean(simOptions.simFire),
@@ -394,6 +411,7 @@ export class VisionEngine {
       return {
         ready: true,
         virtualMode: true,
+        fps: Math.round(this.fpsEma),
         engineMode: 'virtual-hud',
         faceDetected: true,
         eyesClosed: Boolean(simOptions.simEyesClosed),
@@ -408,6 +426,7 @@ export class VisionEngine {
       };
     }
 
+    this.syncOverlaySize();
     const w = this.workCanvas.width;
     const h = this.workCanvas.height;
     this.workCtx.drawImage(this.video, 0, 0, w, h);
@@ -432,6 +451,12 @@ export class VisionEngine {
             mar = computeMouthAspectRatio(landmarks);
             if (ear != null) {
               faceDetected = true;
+              if (this.baselineEAR == null && ear > 0.22 && this.autoCalibSamples.length < 20) {
+                this.autoCalibSamples.push(ear);
+                if (this.autoCalibSamples.length === 20) {
+                  this.baselineEAR = this.autoCalibSamples.reduce((a, b) => a + b, 0) / 20;
+                }
+              }
               const effectiveThreshold = this.baselineEAR
                 ? Math.min(config.earThreshold, this.baselineEAR * 0.76)
                 : config.earThreshold;
@@ -460,6 +485,13 @@ export class VisionEngine {
         eyesClosed = cv.eyesClosed;
         contrastScore = cv.contrastScore;
         cvBox = cv.faceBox;
+
+        if (faceDetected && this.baselineContrast == null && contrastScore > 14 && this.autoCalibSamples.length < 20) {
+          this.autoCalibSamples.push(contrastScore);
+          if (this.autoCalibSamples.length === 20) {
+            this.baselineContrast = this.autoCalibSamples.reduce((a, b) => a + b, 0) / 20;
+          }
+        }
 
         if (faceDetected && nowPerfMs <= this.calibratingUntil) {
           this.calibratingSamples.push({ type: 'cv', value: contrastScore });
@@ -521,6 +553,7 @@ export class VisionEngine {
     return {
       ready: true,
       virtualMode: false,
+      fps: Math.round(this.fpsEma),
       engineMode: this.engineMode,
       faceDetected,
       eyesClosed,
@@ -623,16 +656,19 @@ export class VisionEngine {
     const ctx = this.overlayCanvas.getContext('2d');
     if (!ctx) return;
 
+    const mirror = this.facingMode === 'user';
+    const mapNormX = (nx) => (mirror ? (1 - nx) * cw : nx * cw);
+
     ctx.clearRect(0, 0, cw, ch);
 
     if (landmarks && faceDetected) {
-      ctx.strokeStyle = eyesClosed ? '#ef4444' : '#10b981';
-      ctx.lineWidth = 2.2;
+      ctx.strokeStyle = eyesClosed ? '#fb7185' : '#34d399';
+      ctx.lineWidth = 2.4;
       for (const eye of [LEFT_EYE_INDICES, RIGHT_EYE_INDICES]) {
         ctx.beginPath();
         eye.forEach((idx, i) => {
           const pt = landmarks[idx];
-          const px = pt.x * cw;
+          const px = mapNormX(pt.x);
           const py = pt.y * ch;
           if (i === 0) ctx.moveTo(px, py);
           else ctx.lineTo(px, py);
@@ -643,29 +679,27 @@ export class VisionEngine {
     } else if (cvBox) {
       const sx = cw / w;
       const sy = ch / h;
-      ctx.strokeStyle = eyesClosed ? '#ef4444' : '#10b981';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(cvBox.x * sx, cvBox.y * sy, cvBox.w * sx, cvBox.h * sy);
+      const boxX = mirror ? cw - (cvBox.x + cvBox.w) * sx : cvBox.x * sx;
+      ctx.strokeStyle = eyesClosed ? '#fb7185' : '#34d399';
+      ctx.lineWidth = 2.2;
+      ctx.strokeRect(boxX, cvBox.y * sy, cvBox.w * sx, cvBox.h * sy);
       if (cvBox.eyeRect) {
-        ctx.strokeStyle = eyesClosed ? '#f87171' : '#34d399';
-        ctx.strokeRect(
-          cvBox.eyeRect.x * sx,
-          cvBox.eyeRect.y * sy,
-          cvBox.eyeRect.w * sx,
-          cvBox.eyeRect.h * sy
-        );
+        const er = cvBox.eyeRect;
+        const eyeX = mirror ? cw - (er.x + er.w) * sx : er.x * sx;
+        ctx.strokeStyle = eyesClosed ? '#fda4af' : '#6ee7b7';
+        ctx.strokeRect(eyeX, er.y * sy, er.w * sx, er.h * sy);
       }
     }
 
     if (hotCenter && fireConfidence > 0.35) {
-      const fx = hotCenter.x * cw;
+      const fx = mapNormX(hotCenter.x);
       const fy = hotCenter.y * ch;
-      ctx.strokeStyle = '#f97316';
+      ctx.strokeStyle = '#fb923c';
       ctx.lineWidth = 3;
       ctx.beginPath();
       ctx.arc(fx, fy, 34, 0, Math.PI * 2);
       ctx.stroke();
-      ctx.fillStyle = 'rgba(249, 115, 22, 0.9)';
+      ctx.fillStyle = 'rgba(251, 146, 60, 0.95)';
       ctx.font = 'bold 13px sans-serif';
       ctx.fillText(
         `FLAME ${Math.round(fireConfidence * 100)}%`,

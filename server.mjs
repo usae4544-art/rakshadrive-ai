@@ -154,7 +154,7 @@ export function createAppServer() {
       return sendJson(res, 200, {
         ok: true,
         service: 'rakshadrive-ai',
-        version: '2.1.0',
+        version: '2.2.0',
         envRelayConfigured: Boolean(
           process.env.DISPATCH_WEBHOOK_URL ||
             (process.env.TWILIO_ACCOUNT_SID && process.env.TWILIO_AUTH_TOKEN)
