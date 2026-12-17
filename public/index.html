@@ -10,11 +10,23 @@
   <link rel="stylesheet" href="./css/styles.css" />
 </head>
 <body>
+  <!-- Animated Launch Splash -->
+  <div id="splashOverlay" class="splash-overlay" aria-hidden="true">
+    <div class="splash-logo-wrap">
+      <img src="./assets/logo-96.png" alt="RakshaDrive AI" class="splash-logo" />
+    </div>
+    <div class="splash-title">RakshaDrive AI</div>
+    <div class="meta-sub">Initializing Vision, Crash &amp; Fire Guard...</div>
+    <div class="splash-bar"><div class="splash-bar-fill"></div></div>
+  </div>
+
   <div class="app-shell">
     <!-- Top Header with RakshaDrive AI Logo -->
     <header class="topbar">
       <div class="brand">
-        <img id="brandLogoImg" src="./assets/logo-96.png" alt="RakshaDrive AI Logo" class="brand-logo" />
+        <div class="brand-logo-shell">
+          <img id="brandLogoImg" src="./assets/logo-96.png" alt="RakshaDrive AI Logo" class="brand-logo" />
+        </div>
         <div>
           <h1 data-i18n="appTitle">RakshaDrive AI</h1>
           <p data-i18n="appSubtitle">Smart Driver Suraksha Co-Pilot</p>
@@ -58,7 +70,11 @@
     <section id="tab-cockpit" class="tab-panel active">
       <div id="statusBanner" class="status-banner state-IDLE">
         <div>
-          <div id="statusTitle" class="status-title" data-i18n="statusIdle">STANDBY — Press Start</div>
+          <div class="status-head-row">
+            <span class="live-beacon"></span>
+            <div id="statusTitle" class="status-title" data-i18n="statusIdle">STANDBY — Press Start</div>
+            <div class="wave-bars" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          </div>
           <div id="statusSub" class="status-sub">EAR + PERCLOS eye tracker, crash G-sensor &amp; YCbCr flame monitor ready.</div>
         </div>
         <div id="graceCounter" class="grace-counter hidden">4.0s</div>
@@ -85,6 +101,7 @@
           <div class="camera-wrap">
             <video id="cameraVideo" playsinline muted autoplay></video>
             <canvas id="overlayCanvas" width="640" height="480"></canvas>
+            <div id="scanBeam" class="scan-beam"></div>
             <div class="camera-hud-badges">
               <span id="eyeStateChip" class="hud-chip">NO FACE</span>
               <span id="earScoreChip" class="hud-chip">EAR: --</span>

@@ -33,7 +33,7 @@ let lastPeakResetMs = 0;
 let activePlan = null;
 let wakeLock = null;
 let pendingUpdateInfo = null;
-const APP_VERSION = '2.0.0';
+const APP_VERSION = '2.1.0';
 const GITHUB_REPO = 'usae4544-art/rakshadrive-ai';
 const eventLogs = [];
 
@@ -513,6 +513,7 @@ async function startDriveGuard() {
 
   if (monitoringLoopId) clearInterval(monitoringLoopId);
   monitoringLoopId = setInterval(runMonitoringTick, 80);
+  $('scanBeam')?.classList.add('active');
   updateStatusUI();
 }
 
@@ -540,6 +541,7 @@ function stopDriveGuard() {
   }
 
   machine.stop();
+  $('scanBeam')?.classList.remove('active');
   $('detectorModeChip').textContent = 'Standby';
   $('eyeStateChip').textContent = 'NO FACE';
   $('eyeStateChip').className = 'hud-chip';
@@ -1208,6 +1210,11 @@ function init() {
   $('btnDismissUpdate')?.addEventListener('click', () => {
     $('updateBanner').classList.add('hidden');
   });
+
+  // Dismiss splash overlay smoothly after boot animation
+  setTimeout(() => {
+    $('splashOverlay')?.classList.add('done');
+  }, 1050);
 
   // Silent background check for GitHub Releases update on startup
   setTimeout(() => checkForAppUpdate(false), 2500);
