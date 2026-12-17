@@ -1,0 +1,105 @@
+name: Build & Release RakshaDrive AI APK
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run unit tests & build standalone app assets
+        run: |
+          node --test tests/*.test.mjs
+          node scripts/build-standalone.mjs
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Cache persistent signing keystore
+        id: cache-keystore
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/rakshadrive-release.jks
+          key: rakshadrive-signing-key-v1
+
+      - name: Prepare signing keystore
+        run: |
+          mkdir -p "$HOME/.android"
+          if [ -n "${{ secrets.KEYSTORE_B64 }}" ]; then
+            echo "${{ secrets.KEYSTORE_B64 }}" | base64 -d > "$HOME/.android/rakshadrive-release.jks"
+          elif [ ! -f "$HOME/.android/rakshadrive-release.jks" ]; then
+            keytool -genkey -v \
+              -keystore "$HOME/.android/rakshadrive-release.jks" \
+              -storepass "${{ secrets.KEYSTORE_PASSWORD || 'rakshadrive2026' }}" \
+              -alias "${{ secrets.KEY_ALIAS || 'rakshadrive' }}" \
+              -keypass "${{ secrets.KEY_PASSWORD || 'rakshadrive2026' }}" \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=RakshaDrive AI, O=RakshaDrive, C=IN"
+          fi
+
+      - name: Build signed Release APK
+        working-directory: android-app
+        run: |
+          gradle assembleRelease \
+            -Pandroid.injected.signing.store.file="$HOME/.android/rakshadrive-release.jks" \
+            -Pandroid.injected.signing.store.password="${{ secrets.KEYSTORE_PASSWORD || 'rakshadrive2026' }}" \
+            -Pandroid.injected.signing.key.alias="${{ secrets.KEY_ALIAS || 'rakshadrive' }}" \
+            -Pandroid.injected.signing.key.password="${{ secrets.KEY_PASSWORD || 'rakshadrive2026' }}" \
+            --stacktrace
+
+      - name: Prepare APK filename & version tag
+        id: meta
+        run: |
+          VER=$(grep -oE 'versionName = "[^"]+"' android-app/app/build.gradle.kts | cut -d'"' -f2)
+          TAG="v${VER}"
+          APK_SRC="android-app/app/build/outputs/apk/release/app-release.apk"
+          APK_OUT="RakshaDrive-AI-${TAG}.apk"
+          cp "$APK_SRC" "$APK_OUT"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "apk=${APK_OUT}" >> "$GITHUB_OUTPUT"
+
+      - name: Upload APK build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.meta.outputs.apk }}
+          path: ${{ steps.meta.outputs.apk }}
+
+      - name: Publish GitHub Release with APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ steps.meta.outputs.tag }}"
+          APK="${{ steps.meta.outputs.apk }}"
+          NOTES="RakshaDrive AI ${TAG} — Driver Safety APK with 3s Eye-Closed Alarm (EAR + PERCLOS), 8s Escalation Auto-Call/WhatsApp/SMS, Nearby Police & Fire Brigade GPS Dispatch, G-Force Crash Detection, YCbCr Flicker Fire Detection, and In-App GitHub Auto-Updater."
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK" --clobber
+          else
+            gh release create "$TAG" "$APK" \
+              --title "RakshaDrive AI ${TAG}" \
+              --notes "$NOTES"
+          fi

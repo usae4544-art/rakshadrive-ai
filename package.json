@@ -1,0 +1,15 @@
+{
+  "name": "rakshadrive-ai",
+  "version": "2.0.0",
+  "description": "RakshaDrive AI — Bilingual Driver Safety Co-Pilot with EAR + PERCLOS 3s Eye-Closed Alarm, 8s Escalation Auto-Call/WhatsApp/SMS, Nearby Police & Fire Brigade GPS Dispatch, G-Force Crash Filter & YCbCr Flicker Fire Detection.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "build": "node scripts/build-standalone.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0e1525" />
+  <title>RakshaDrive AI — Smart Driver Suraksha Co-Pilot</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./assets/icon-192.png" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header with RakshaDrive AI Logo -->
+    <header class="topbar">
+      <div class="brand">
+        <img id="brandLogoImg" src="./assets/logo-96.png" alt="RakshaDrive AI Logo" class="brand-logo" />
+        <div>
+          <h1 data-i18n="appTitle">RakshaDrive AI</h1>
+          <p data-i18n="appSubtitle">Smart Driver Suraksha Co-Pilot</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <button id="btnCheckUpdateTop" type="button" class="btn btn-sm btn-sky" data-i18n="checkUpdatesBtn">Check App Update</button>
+        <span id="modeBadge" class="mode-pill safe_test">SAFE TEST MODE</span>
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="hi">HI / Hinglish</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- In-App GitHub Release Update Banner -->
+    <div id="updateBanner" class="status-banner hidden" style="border-color:var(--sky);background:linear-gradient(135deg, rgba(56,189,248,0.18), var(--surface));">
+      <div>
+        <div id="updateBannerTitle" style="font-weight:800;font-size:15px;">New RakshaDrive AI Update Available!</div>
+        <div id="updateBannerNotes" class="meta-sub">Tap Update Now to download and install directly from GitHub Releases.</div>
+      </div>
+      <div class="btn-row">
+        <button id="btnInstallUpdateNow" type="button" class="btn btn-sm btn-primary">Update Now</button>
+        <button id="btnDismissUpdate" type="button" class="btn btn-sm">Later</button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="cockpit" data-i18n="tabCockpit">Cockpit</button>
+      <button type="button" class="tab-btn" data-tab="dispatch">
+        <span data-i18n="tabDispatch">Alerts &amp; Queue</span>
+        <span id="queueBadge" class="badge-count hidden">0</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="contacts" data-i18n="tabContacts">Contacts &amp; Services</button>
+      <button type="button" class="tab-btn" data-tab="settings" data-i18n="tabSettings">Customize</button>
+    </nav>
+
+    <!-- TAB 1: COCKPIT -->
+    <section id="tab-cockpit" class="tab-panel active">
+      <div id="statusBanner" class="status-banner state-IDLE">
+        <div>
+          <div id="statusTitle" class="status-title" data-i18n="statusIdle">STANDBY — Press Start</div>
+          <div id="statusSub" class="status-sub">EAR + PERCLOS eye tracker, crash G-sensor &amp; YCbCr flame monitor ready.</div>
+        </div>
+        <div id="graceCounter" class="grace-counter hidden">4.0s</div>
+        <div class="btn-row">
+          <button id="btnToggleDrive" type="button" class="btn btn-primary" data-i18n="startDriving">Start RakshaDrive</button>
+          <button id="btnEnableMotion" type="button" class="btn" data-i18n="enableMotion">Enable Crash Sensor</button>
+        </div>
+      </div>
+
+      <!-- Giant Cancel / Awake Action Bar -->
+      <div id="emergencyCancelWrap" class="hidden" style="margin-bottom: 12px;">
+        <button id="btnCancelEmergency" type="button" class="btn btn-amber btn-giant" data-i18n="awakeBtn">
+          I'M AWAKE — CANCEL ALARM
+        </button>
+      </div>
+
+      <div class="grid-2">
+        <!-- Live Camera & Virtual HUD -->
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+            <h2 style="margin:0;" data-i18n="cameraTitle">Driver / Dash Vision HUD</h2>
+            <span id="detectorModeChip" class="hud-chip">Standby</span>
+          </div>
+          <div class="camera-wrap">
+            <video id="cameraVideo" playsinline muted autoplay></video>
+            <canvas id="overlayCanvas" width="640" height="480"></canvas>
+            <div class="camera-hud-badges">
+              <span id="eyeStateChip" class="hud-chip">NO FACE</span>
+              <span id="earScoreChip" class="hud-chip">EAR: --</span>
+            </div>
+          </div>
+          <div class="btn-row mt-12">
+            <button id="btnCalibrate" type="button" class="btn btn-sm btn-sky" data-i18n="calibrateEyes">Calibrate Open Eyes</button>
+            <button id="btnFlipCamera" type="button" class="btn btn-sm" data-i18n="switchCamera">Flip Camera</button>
+          </div>
+        </div>
+
+        <!-- Eye-Closed Ring & Quick Emergency Buttons -->
+        <div class="card ring-panel">
+          <div class="ring-box">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="#1e293b" stroke-width="10"></circle>
+              <circle
+                id="ringProgress"
+                cx="60"
+                cy="60"
+                r="52"
+                fill="none"
+                stroke="#10b981"
+                stroke-width="10"
+                stroke-linecap="round"
+                stroke-dasharray="326.73"
+                stroke-dashoffset="326.73"
+              ></circle>
+            </svg>
+            <div class="ring-center">
+              <div id="eyeClosedTimeText" class="ring-time">0.0s</div>
+              <div class="ring-label" data-i18n="eyeTimerLabel">Eye Closed Timer</div>
+            </div>
+          </div>
+
+          <div class="threshold-pills">
+            <span><span data-i18n="alarmAtLabel">Alarm at</span>: <strong id="lblAlarmAt">3.0s</strong></span>
+            <span><span data-i18n="callAtLabel">Auto-Call at</span>: <strong id="lblCallAt">8.0s</strong></span>
+          </div>
+
+          <div class="btn-row" style="width:100%;justify-content:center;">
+            <button id="btnManualSos" type="button" class="btn btn-danger" data-i18n="manualSos">Police / SOS</button>
+            <button id="btnManualFireSos" type="button" class="btn btn-fire" data-i18n="manualFireSos">Fire Brigade SOS</button>
+          </div>
+
+          <div class="sim-bar" style="width:100%;justify-content:center;">
+            <button id="btnHoldEyeSim" type="button" class="btn btn-sm btn-amber" data-i18n="holdEyeSim">
+              Hold to Sim Eye-Off
+            </button>
+            <button id="btnSimEyeToggle" type="button" class="btn btn-sm" data-i18n="toggleEyeSimOff">Auto Eye-Off Sim: OFF</button>
+            <button id="btnSimAccident" type="button" class="btn btn-sm" data-i18n="simAccident">Sim Accident (4.5G)</button>
+            <button id="btnSimFire" type="button" class="btn btn-sm" data-i18n="simFire">Sim Fire Flame</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Telemetry & Nearby Emergency Cards -->
+      <div class="card mt-12">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <h2 style="margin:0;" data-i18n="telemetryTitle">Live Sensors, PERCLOS &amp; Nearby Emergency</h2>
+          <button id="btnRefreshNearby" type="button" class="btn btn-sm" data-i18n="refreshNearby">Refresh Nearby</button>
+        </div>
+
+        <div class="grid-4">
+          <div class="station-card" style="display:block;">
+            <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
+              <span data-i18n="perclosLabel">60s Fatigue (PERCLOS)</span>
+              <span id="perclosValue">0%</span>
+            </div>
+            <div class="meter-track"><div id="perclosBar" class="meter-fill"></div></div>
+            <div class="meta-sub" id="yawnStatusText">Alertness optimal</div>
+          </div>
+
+          <div class="station-card" style="display:block;">
+            <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
+              <span data-i18n="gForceLabel">Impact G-Force</span>
+              <span id="gForceValue">0.00G / 4.0G</span>
+            </div>
+            <div class="meter-track"><div id="gForceBar" class="meter-fill"></div></div>
+            <div class="meta-sub" id="motionStatusText">Motion sensor ready</div>
+          </div>
+
+          <div class="station-card" style="display:block;">
+            <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
+              <span data-i18n="fireScoreLabel">Flame &amp; Flicker</span>
+              <span id="fireScoreValue">0%</span>
+            </div>
+            <div class="meter-track"><div id="fireScoreBar" class="meter-fill"></div></div>
+            <div class="meta-sub" id="fireStatusText">YCbCr flicker analysis active</div>
+          </div>
+
+          <div class="station-card" style="display:block;">
+            <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
+              <span data-i18n="gpsLabel">GPS Location</span>
+              <span id="speedValue">-- km/h</span>
+            </div>
+            <div id="gpsCoordsText" style="font-size:13px;margin:6px 0;font-weight:650;">Waiting for GPS...</div>
+            <div class="meta-sub" id="gpsAccuracyText">Enable location for nearby Police &amp; Fire</div>
+          </div>
+        </div>
+
+        <div class="grid-2 mt-12">
+          <div class="station-card">
+            <div>
+              <div class="meta-sub" data-i18n="nearbyPoliceLabel">Nearest Police</div>
+              <div id="nearestPoliceName" style="font-weight:750;">Fallback: 112</div>
+              <div id="nearestPoliceMeta" class="meta-sub">GPS search pending</div>
+            </div>
+            <div class="btn-row">
+              <a id="btnCallPoliceQuick" href="tel:112" class="btn btn-sm btn-danger">Call</a>
+              <a id="btnMapPoliceQuick" href="https://www.google.com/maps/search/police+station+near+me" class="btn btn-sm" data-i18n="openInMaps">Maps</a>
+            </div>
+          </div>
+
+          <div class="station-card">
+            <div>
+              <div class="meta-sub" data-i18n="nearbyFireLabel">Nearest Fire Brigade</div>
+              <div id="nearestFireName" style="font-weight:750;">Fallback: 101</div>
+              <div id="nearestFireMeta" class="meta-sub">GPS search pending</div>
+            </div>
+            <div class="btn-row">
+              <a id="btnCallFireQuick" href="tel:101" class="btn btn-sm btn-fire">Call</a>
+              <a id="btnMapFireQuick" href="https://www.google.com/maps/search/fire+station+near+me" class="btn btn-sm" data-i18n="openInMaps">Maps</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ALERTS & QUEUE -->
+    <section id="tab-dispatch" class="tab-panel">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <h2 style="margin:0;" data-i18n="dispatchQueueTitle">Active Emergency Dispatch Queue</h2>
+          <div class="btn-row">
+            <button id="btnCopySosMsg" type="button" class="btn btn-sm hidden">Copy SOS Message</button>
+            <button id="btnResetQueue" type="button" class="btn btn-sm btn-danger hidden" data-i18n="resetEmergencyBtn">RESET / END SOS</button>
+          </div>
+        </div>
+        <div id="dispatchMessageBox" class="pre-msg hidden" style="margin-bottom:10px;"></div>
+        <div id="dispatchQueueList">
+          <p class="meta-sub" data-i18n="dispatchEmpty">
+            No active dispatches. When an emergency triggers, every Call, WhatsApp, and SMS action appears here.
+          </p>
+        </div>
+      </div>
+
+      <div class="card mt-12">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <h2 style="margin:0;" data-i18n="eventLogTitle">Safety Event Log</h2>
+          <button id="btnClearLog" type="button" class="btn btn-sm" data-i18n="clearLog">Clear Log</button>
+        </div>
+        <div id="eventLogList" class="log-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CONTACTS & SERVICES -->
+    <section id="tab-contacts" class="tab-panel">
+      <div class="card">
+        <h2 data-i18n="contactsTitle">Emergency Contacts (Relatives)</h2>
+        <div id="contactsList"></div>
+
+        <div class="form-grid mt-12" style="padding-top:12px;border-top:1px solid var(--border);">
+          <div class="field">
+            <label for="newContactName" data-i18n="lblNewName">Name</label>
+            <input id="newContactName" type="text" placeholder="e.g. Mom / Brother" />
+          </div>
+          <div class="field">
+            <label for="newContactRelation" data-i18n="lblNewRelation">Relation</label>
+            <input id="newContactRelation" type="text" placeholder="e.g. Mother / Spouse" />
+          </div>
+          <div class="field">
+            <label for="newContactPhone" data-i18n="lblNewPhone">Phone (with country code)</label>
+            <input id="newContactPhone" type="tel" placeholder="+919876543210" />
+          </div>
+          <div class="field" style="justify-content:flex-end;">
+            <div class="btn-row" style="margin-bottom:6px;">
+              <label class="check-row"><input id="newContactCall" type="checkbox" checked /> Call</label>
+              <label class="check-row"><input id="newContactWa" type="checkbox" checked /> WhatsApp</label>
+              <label class="check-row"><input id="newContactSms" type="checkbox" checked /> SMS</label>
+            </div>
+            <button id="btnAddContact" type="button" class="btn btn-primary" data-i18n="addContact">Add Contact</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-12">
+        <h2 data-i18n="emergencyNumbersTitle">Police, Fire Brigade &amp; Ambulance</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label for="cfgCountryPreset" data-i18n="countryPresetLabel">Region Preset</label>
+            <select id="cfgCountryPreset">
+              <option value="IN">India (Police 112/100, Fire 101, Ambulance 108)</option>
+              <option value="US">USA / Canada (911)</option>
+              <option value="UK">UK (999)</option>
+              <option value="CUSTOM">Custom Numbers</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cfgPoliceNumber" data-i18n="policeNumberLabel">Police Fallback Number</label>
+            <input id="cfgPoliceNumber" type="tel" />
+          </div>
+          <div class="field">
+            <label for="cfgFireNumber" data-i18n="fireNumberLabel">Fire Brigade Number</label>
+            <input id="cfgFireNumber" type="tel" />
+          </div>
+          <div class="field">
+            <label for="cfgAmbulanceNumber" data-i18n="ambulanceNumberLabel">Ambulance Number</label>
+            <input id="cfgAmbulanceNumber" type="tel" />
+          </div>
+        </div>
+        <div class="mt-12">
+          <label class="check-row">
+            <input id="cfgPreferNearby" type="checkbox" />
+            <span data-i18n="preferNearbyPhone">Prefer GPS-found local station phone when available</span>
+          </label>
+        </div>
+        <div id="nearbyListDetail" class="mt-12"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CUSTOMIZE / SETTINGS -->
+    <section id="tab-settings" class="tab-panel">
+      <div class="card mt-12">
+        <h2 data-i18n="appUpdatesTitle">App Updates &amp; Android Permissions</h2>
+        <div id="nativePermSummary" class="meta-sub" style="margin-bottom:10px;">
+          Android Native Bridge: checking runtime permissions &amp; GitHub Releases version...
+        </div>
+        <div class="btn-row">
+          <button id="btnGrantAllPerms" type="button" class="btn btn-sky" data-i18n="grantAllPermsBtn">Grant All Permissions</button>
+          <button id="btnCheckUpdatesSettings" type="button" class="btn btn-primary" data-i18n="checkUpdatesBtn">Check App Update</button>
+          <a href="https://github.com/usae4544-art/rakshadrive-ai/releases/latest" class="btn">GitHub Releases</a>
+        </div>
+      </div>
+
+      <div class="card mt-12">
+        <h2 data-i18n="settingsDriverTitle">Driver &amp; Vehicle Profile</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label for="cfgDriverName" data-i18n="lblDriverName">Driver Name</label>
+            <input id="cfgDriverName" type="text" />
+          </div>
+          <div class="field">
+            <label for="cfgVehicleInfo" data-i18n="lblVehicleInfo">Vehicle Model / Plate</label>
+            <input id="cfgVehicleInfo" type="text" />
+          </div>
+          <div class="field">
+            <label for="cfgBloodGroup" data-i18n="lblBloodGroup">Blood Group / Medical Note</label>
+            <input id="cfgBloodGroup" type="text" placeholder="e.g. O+ / No allergies" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-12">
+        <h2 data-i18n="settingsDrowsyTitle">Eye-Closed &amp; Escalation Timings</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label for="cfgEyeAlarmSec" data-i18n="lblEyeAlarmSec">Eye-Closed Alarm Trigger (seconds, default 3s)</label>
+            <input id="cfgEyeAlarmSec" type="number" min="1" max="15" step="0.5" />
+          </div>
+          <div class="field">
+            <label for="cfgEyeCallSec" data-i18n="lblEyeCallSec">Escalation Auto-Call &amp; Msg Time (seconds, default 8s)</label>
+            <input id="cfgEyeCallSec" type="number" min="2" max="60" step="0.5" />
+          </div>
+          <div class="field">
+            <label for="cfgGraceSec" data-i18n="lblGraceSec">Cancel Grace Countdown Before Calling (seconds, 0 = instant)</label>
+            <input id="cfgGraceSec" type="number" min="0" max="20" step="1" />
+          </div>
+          <div class="field">
+            <label for="cfgEarThreshold" data-i18n="lblEarThreshold">Eye Sensitivity EAR Threshold (0.14 - 0.30)</label>
+            <input id="cfgEarThreshold" type="number" min="0.12" max="0.32" step="0.01" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-12">
+        <h2 data-i18n="settingsCrashFireTitle">Accident &amp; Fire Sensors</h2>
+        <div class="btn-row" style="margin-bottom:10px;">
+          <label class="check-row"><input id="cfgEnableEye" type="checkbox" /> Eye-Off Detector</label>
+          <label class="check-row"><input id="cfgEnableAccident" type="checkbox" /> Crash G-Force Detector</label>
+          <label class="check-row"><input id="cfgEnableFire" type="checkbox" /> Camera Fire/Flame Detector</label>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="cfgAccidentG" data-i18n="lblAccidentG">Accident G-Force Threshold (2.0G - 8.0G)</label>
+            <input id="cfgAccidentG" type="number" min="1.5" max="10" step="0.1" />
+          </div>
+          <div class="field">
+            <label for="cfgFireSens" data-i18n="lblFireSens">Fire Sensitivity</label>
+            <select id="cfgFireSens">
+              <option value="low">Low (Strict flame flicker)</option>
+              <option value="medium">Medium (Balanced)</option>
+              <option value="high">High (Fast response)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cfgFireSustain" data-i18n="lblFireSustain">Fire Sustain Time (seconds)</label>
+            <input id="cfgFireSustain" type="number" min="1" max="10" step="0.5" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-12">
+        <h2 data-i18n="settingsAlarmTitle">Alarm Sound &amp; Alerts</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label for="cfgAlarmSound" data-i18n="lblAlarmSound">Alarm Sound Style</label>
+            <select id="cfgAlarmSound">
+              <option value="siren">Emergency Siren</option>
+              <option value="horn">Dual Car Horn</option>
+              <option value="pulse">High-Pitch Cockpit Pulse</option>
+              <option value="fire">Fire Brigade Klaxon</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cfgAlarmVolume"><span data-i18n="lblAlarmVolume">Alarm Volume</span> (<span id="lblVolumePct">88%</span>)</label>
+            <input id="cfgAlarmVolume" type="range" min="0.1" max="1" step="0.05" />
+          </div>
+        </div>
+        <div class="btn-row mt-12">
+          <label class="check-row"><input id="cfgVoiceAlerts" type="checkbox" /> Voice Alerts</label>
+          <label class="check-row"><input id="cfgScreenFlash" type="checkbox" /> Red/Orange Screen Flash</label>
+          <label class="check-row"><input id="cfgVibrate" type="checkbox" /> Device Vibration</label>
+          <button id="btnTestAlarm" type="button" class="btn btn-sm btn-amber" data-i18n="testAlarmBtn">Test Siren</button>
+        </div>
+      </div>
+
+      <div class="card mt-12">
+        <h2 data-i18n="settingsRoutingTitle">Auto-Action Rules per Emergency</h2>
+        <div style="overflow-x:auto;">
+          <table class="routing-table">
+            <thead>
+              <tr>
+                <th>Trigger</th>
+                <th>Call Relatives</th>
+                <th>WhatsApp</th>
+                <th>SMS</th>
+                <th>Call Police</th>
+                <th>Call Fire Brigade</th>
+                <th>Call Ambulance</th>
+              </tr>
+            </thead>
+            <tbody id="routingTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card mt-12">
+        <h2 data-i18n="settingsTemplateTitle">SOS Message Template &amp; Automation</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label for="cfgAutomationMode" data-i18n="lblAutomationMode">Automation Mode</label>
+            <select id="cfgAutomationMode">
+              <option value="safe_test">Safe Test Mode (Simulate calls/SOS safely)</option>
+              <option value="device_links">Live Device Triggers (tel:, sms:, WhatsApp deep links)</option>
+              <option value="cloud_relay">Cloud Relay API (Auto-send via Server Webhook / Twilio)</option>
+              <option value="android_native">Android Native APK Bridge (Direct CALL_PHONE &amp; SEND_SMS)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cfgRelayEndpoint">Server Relay Endpoint (default /api/dispatch)</label>
+            <input id="cfgRelayEndpoint" type="text" />
+          </div>
+          <div class="field">
+            <label for="cfgWebhookUrl">Optional Custom Webhook URL</label>
+            <input id="cfgWebhookUrl" type="url" placeholder="https://your-webhook.example/sos" />
+          </div>
+          <div class="field">
+            <label for="cfgTwilioSid">Optional Twilio Account SID (for Cloud Relay)</label>
+            <input id="cfgTwilioSid" type="text" placeholder="AC..." />
+          </div>
+          <div class="field">
+            <label for="cfgTwilioToken">Optional Twilio Auth Token</label>
+            <input id="cfgTwilioToken" type="password" placeholder="••••••••" />
+          </div>
+          <div class="field">
+            <label for="cfgTwilioSmsFrom">Twilio SMS/Voice From Number</label>
+            <input id="cfgTwilioSmsFrom" type="tel" placeholder="+1..." />
+          </div>
+          <div class="field">
+            <label for="cfgTwilioWaFrom">Twilio WhatsApp From</label>
+            <input id="cfgTwilioWaFrom" type="text" placeholder="whatsapp:+14155238886" />
+          </div>
+        </div>
+
+        <div class="field mt-12">
+          <label for="cfgMessageTemplate">
+            <span data-i18n="lblMessageTemplate">SOS Message Template</span> ({eventType}, {driverName}, {vehicleInfo}, {bloodGroup}, {detail}, {mapsLink}, {lat}, {lng}, {time})
+          </label>
+          <textarea id="cfgMessageTemplate"></textarea>
+        </div>
+
+        <div class="btn-row mt-12">
+          <button id="btnSaveSettings" type="button" class="btn btn-primary" data-i18n="saveSettings">Save Settings</button>
+          <button id="btnResetDefaults" type="button" class="btn btn-danger" data-i18n="resetDefaults">Reset Defaults</button>
+          <button id="btnExportJson" type="button" class="btn" data-i18n="exportSettings">Export JSON</button>
+          <label class="btn" style="cursor:pointer;">
+            <span data-i18n="importSettings">Import JSON</span>
+            <input id="inputImportJson" type="file" accept="application/json" class="hidden" />
+          </label>
+        </div>
+        <div id="resetConfirmBar" class="hidden mt-12" style="padding:10px;border:1px solid var(--red);border-radius:10px;background:rgba(239,68,68,0.12);">
+          <span>Reset all settings, contacts, and thresholds back to defaults?</span>
+          <div class="btn-row" style="margin-top:8px;">
+            <button id="btnConfirmResetYes" type="button" class="btn btn-sm btn-danger">Yes, Reset Now</button>
+            <button id="btnConfirmResetNo" type="button" class="btn btn-sm">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

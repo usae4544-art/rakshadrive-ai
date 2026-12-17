@@ -1,0 +1,4408 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0e1525" />
+  <title>RakshaDrive AI — Smart Driver Suraksha Co-Pilot</title>
+    <link rel="icon" type="image/png" href="data:image/png;base64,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" />
+  <style>
+:root {
+  --bg: #070b14;
+  --surface: #0e1525;
+  --surface-2: #151f36;
+  --border: #233252;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --emerald: #10b981;
+  --amber: #f59e0b;
+  --orange: #f97316;
+  --red: #ef4444;
+  --sky: #38bdf8;
+  --radius: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif;
+  line-height: 1.45;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body.flash-red {
+  animation: screenFlash 0.55s infinite alternate;
+}
+
+body.flash-fire {
+  animation: fireFlash 0.45s infinite alternate;
+}
+
+@keyframes screenFlash {
+  from {
+    box-shadow: inset 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+  to {
+    box-shadow: inset 0 0 70px 14px rgba(239, 68, 68, 0.55);
+  }
+}
+
+@keyframes fireFlash {
+  from {
+    box-shadow: inset 0 0 0 0 rgba(249, 115, 22, 0);
+  }
+  to {
+    box-shadow: inset 0 0 80px 16px rgba(249, 115, 22, 0.6);
+  }
+}
+
+.app-shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 12px 14px 48px;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #0d1629, #0b1120);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  box-shadow: 0 0 18px rgba(16, 185, 129, 0.25);
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(90deg, #38bdf8, #34d399);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.brand p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.topbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mode-pill {
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border: 1px solid;
+}
+
+.mode-pill.safe_test {
+  background: rgba(245, 158, 11, 0.14);
+  color: #fbbf24;
+  border-color: rgba(245, 158, 11, 0.45);
+}
+
+.mode-pill.device_links,
+.mode-pill.android_native {
+  background: rgba(16, 185, 129, 0.14);
+  color: #34d399;
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+.mode-pill.cloud_relay {
+  background: rgba(56, 189, 248, 0.14);
+  color: #38bdf8;
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.lang-switch {
+  display: inline-flex;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px;
+}
+
+.lang-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.lang-btn.active {
+  background: var(--sky);
+  color: #031019;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.tab-btn {
+  position: relative;
+  background: var(--surface);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 8px;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: 0.15s ease;
+}
+
+.tab-btn.active {
+  background: var(--surface-2);
+  color: var(--text);
+  border-color: var(--sky);
+}
+
+.badge-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  margin-left: 4px;
+  border-radius: 999px;
+  background: var(--red);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+}
+
+.card h2,
+.card h3 {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+@media (max-width: 900px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 820px) {
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+  .tabs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.status-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  margin-bottom: 12px;
+}
+
+.status-banner.state-MONITORING {
+  border-color: rgba(16, 185, 129, 0.55);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), var(--surface));
+}
+
+.status-banner.state-EYES_CLOSING {
+  border-color: rgba(245, 158, 11, 0.7);
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), var(--surface));
+}
+
+.status-banner.state-DROWSY_ALARM,
+.status-banner.state-ESCALATION_GRACE,
+.status-banner.state-ACCIDENT_GRACE,
+.status-banner.state-EMERGENCY_ACTIVE {
+  border-color: var(--red);
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.25), var(--surface));
+}
+
+.status-banner.state-FIRE_GRACE {
+  border-color: var(--orange);
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.28), var(--surface));
+}
+
+.status-title {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.status-sub {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.grace-counter {
+  font-size: 28px;
+  font-weight: 900;
+  color: #fde047;
+  font-variant-numeric: tabular-nums;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  background: var(--surface-2);
+  color: var(--text);
+  text-decoration: none;
+  transition: transform 0.08s ease, opacity 0.15s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: var(--emerald);
+  color: #032015;
+  border-color: transparent;
+}
+
+.btn-danger {
+  background: var(--red);
+  color: #fff;
+  border-color: transparent;
+}
+
+.btn-fire {
+  background: var(--orange);
+  color: #1c0800;
+  border-color: transparent;
+}
+
+.btn-amber {
+  background: var(--amber);
+  color: #1a1000;
+  border-color: transparent;
+}
+
+.btn-sky {
+  background: var(--sky);
+  color: #031522;
+  border-color: transparent;
+}
+
+.btn-giant {
+  width: 100%;
+  padding: 16px 18px;
+  font-size: 17px;
+  font-weight: 850;
+  border-radius: 14px;
+}
+
+.btn-sm {
+  padding: 6px 10px;
+  font-size: 12px;
+  border-radius: 9px;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.camera-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #02040a;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.camera-wrap video,
+.camera-wrap canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.camera-hud-badges {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.hud-chip {
+  background: rgba(7, 11, 20, 0.8);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  color: var(--text);
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  backdrop-filter: blur(4px);
+}
+
+.hud-chip.open {
+  border-color: var(--emerald);
+  color: #6ee7b7;
+}
+
+.hud-chip.closed {
+  border-color: var(--red);
+  color: #fca5a5;
+}
+
+.ring-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.ring-box {
+  position: relative;
+  width: 186px;
+  height: 186px;
+}
+
+.ring-box svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.ring-time {
+  font-size: 36px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.ring-label {
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.threshold-pills {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.threshold-pills strong {
+  color: var(--text);
+}
+
+.meter-track {
+  width: 100%;
+  height: 10px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  margin: 6px 0;
+}
+
+.meter-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--emerald);
+  transition: width 0.12s linear, background-color 0.15s ease;
+}
+
+.sim-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+}
+
+.station-card,
+.action-card,
+.contact-row {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.action-card + .action-card,
+.contact-row + .contact-row {
+  margin-top: 8px;
+}
+
+.meta-sub {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.status-tag {
+  font-size: 11px;
+  font-weight: 750;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14);
+  color: #7dd3fc;
+}
+
+.status-tag.simulated {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
+}
+
+.status-tag.sent_cloud,
+.status-tag.launched {
+  background: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+@media (max-width: 680px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field label {
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--muted);
+}
+
+.field input,
+.field select,
+.field textarea {
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 11px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.field textarea {
+  min-height: 82px;
+  resize: vertical;
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.routing-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.routing-table th,
+.routing-table td {
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+
+.routing-table th:first-child,
+.routing-table td:first-child {
+  text-align: left;
+  font-weight: 700;
+}
+
+.log-list {
+  max-height: 280px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.log-item {
+  font-size: 12px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: var(--surface-2);
+  border-left: 3px solid var(--sky);
+}
+
+.log-item.warn {
+  border-left-color: var(--amber);
+}
+
+.log-item.danger {
+  border-left-color: var(--red);
+}
+
+.log-item.fire {
+  border-left-color: var(--orange);
+}
+
+.toast {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid var(--sky);
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 650;
+  z-index: 999;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  display: none;
+}
+
+.toast.visible {
+  display: block;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.mt-12 {
+  margin-top: 12px;
+}
+
+.pre-msg {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 13px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header with RakshaDrive AI Logo -->
+    <header class="topbar">
+      <div class="brand">
+        <img id="brandLogoImg" src="data:image/png;base64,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" alt="RakshaDrive AI Logo" class="brand-logo" />
+        <div>
+          <h1 data-i18n="appTitle">RakshaDrive AI</h1>
+          <p data-i18n="appSubtitle">Smart Driver Suraksha Co-Pilot</p>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <button id="btnCheckUpdateTop" type="button" class="btn btn-sm btn-sky" data-i18n="checkUpdatesBtn">Check App Update</button>
+        <span id="modeBadge" class="mode-pill safe_test">SAFE TEST MODE</span>
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="hi">HI / Hinglish</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- In-App GitHub Release Update Banner -->
+    <div id="updateBanner" class="status-banner hidden" style="border-color:var(--sky);background:linear-gradient(135deg, rgba(56,189,248,0.18), var(--surface));">
+      <div>
+        <div id="updateBannerTitle" style="font-weight:800;font-size:15px;">New RakshaDrive AI Update Available!</div>
+        <div id="updateBannerNotes" class="meta-sub">Tap Update Now to download and install directly from GitHub Releases.</div>
+      </div>
+      <div class="btn-row">
+        <button id="btnInstallUpdateNow" type="button" class="btn btn-sm btn-primary">Update Now</button>
+        <button id="btnDismissUpdate" type="button" class="btn btn-sm">Later</button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="cockpit" data-i18n="tabCockpit">Cockpit</button>
+      <button type="button" class="tab-btn" data-tab="dispatch">
+        <span data-i18n="tabDispatch">Alerts &amp; Queue</span>
+        <span id="queueBadge" class="badge-count hidden">0</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="contacts" data-i18n="tabContacts">Contacts &amp; Services</button>
+      <button type="button" class="tab-btn" data-tab="settings" data-i18n="tabSettings">Customize</button>
+    </nav>
+
+    <!-- TAB 1: COCKPIT -->
+    <section id="tab-cockpit" class="tab-panel active">
+      <div id="statusBanner" class="status-banner state-IDLE">
+        <div>
+          <div id="statusTitle" class="status-title" data-i18n="statusIdle">STANDBY — Press Start</div>
+          <div id="statusSub" class="status-sub">EAR + PERCLOS eye tracker, crash G-sensor &amp; YCbCr flame monitor ready.</div>
+        </div>
+        <div id="graceCounter" class="grace-counter hidden">4.0s</div>
+        <div class="btn-row">
+          <button id="btnToggleDrive" type="button" class="btn btn-primary" data-i18n="startDriving">Start RakshaDrive</button>
+          <button id="btnEnableMotion" type="button" class="btn" data-i18n="enableMotion">Enable Crash Sensor</button>
+        </div>
+      </div>
+
+      <!-- Giant Cancel / Awake Action Bar -->
+      <div id="emergencyCancelWrap" class="hidden" style="margin-bottom: 12px;">
+        <button id="btnCancelEmergency" type="button" class="btn btn-amber btn-giant" data-i18n="awakeBtn">
+          I'M AWAKE — CANCEL ALARM
+        </button>
+      </div>
+
+      <div class="grid-2">
+        <!-- Live Camera & Virtual HUD -->
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+            <h2 style="margin:0;" data-i18n="cameraTitle">Driver / Dash Vision HUD</h2>
+            <span id="detectorModeChip" class="hud-chip">Standby</span>
+          </div>
+          <div class="camera-wrap">
+            <video id="cameraVideo" playsinline muted autoplay></video>
+            <canvas id="overlayCanvas" width="640" height="480"></canvas>
+            <div class="camera-hud-badges">
+              <span id="eyeStateChip" class="hud-chip">NO FACE</span>
+              <span id="earScoreChip" class="hud-chip">EAR: --</span>
+            </div>
+          </div>
+          <div class="btn-row mt-12">
+            <button id="btnCalibrate" type="button" class="btn btn-sm btn-sky" data-i18n="calibrateEyes">Calibrate Open Eyes</button>
+            <button id="btnFlipCamera" type="button" class="btn btn-sm" data-i18n="switchCamera">Flip Camera</button>
+          </div>
+        </div>
+
+        <!-- Eye-Closed Ring & Quick Emergency Buttons -->
+        <div class="card ring-panel">
+          <div class="ring-box">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="#1e293b" stroke-width="10"></circle>
+              <circle
+                id="ringProgress"
+                cx="60"
+                cy="60"
+                r="52"
+                fill="none"
+                stroke="#10b981"
+                stroke-width="10"
+                stroke-linecap="round"
+                stroke-dasharray="326.73"
+                stroke-dashoffset="326.73"
+              ></circle>
+            </svg>
+            <div class="ring-center">
+              <div id="eyeClosedTimeText" class="ring-time">0.0s</div>
+              <div class="ring-label" data-i18n="eyeTimerLabel">Eye Closed Timer</div>
+            </div>
+          </div>
+
+          <div class="threshold-pills">
+            <span><span data-i18n="alarmAtLabel">Alarm at</span>: <strong id="lblAlarmAt">3.0s</strong></span>
+            <span><span data-i18n="callAtLabel">Auto-Call at</span>: <strong id="lblCallAt">8.0s</strong></span>
+          </div>
+
+          <div class="btn-row" style="width:100%;justify-content:center;">
+            <button id="btnManualSos" type="button" class="btn btn-danger" data-i18n="manualSos">Police / SOS</button>
+            <button id="btnManualFireSos" type="button" class="btn btn-fire" data-i18n="manualFireSos">Fire Brigade SOS</button>
+          </div>
+
+          <div class="sim-bar" style="width:100%;justify-content:center;">
+            <button id="btnHoldEyeSim" type="button" class="btn btn-sm btn-amber" data-i18n="holdEyeSim">
+              Hold to Sim Eye-Off
+            </button>
+            <button id="btnSimEyeToggle" type="button" class="btn btn-sm" data-i18n="toggleEyeSimOff">Auto Eye-Off Sim: OFF</button>
+            <button id="btnSimAccident" type="button" class="btn btn-sm" data-i18n="simAccident">Sim Accident (4.5G)</button>
+            <button id="btnSimFire" type="button" class="btn btn-sm" data-i18n="simFire">Sim Fire Flame</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Telemetry & Nearby Emergency Cards -->
+      <div class="card mt-12">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <h2 style="margin:0;" data-i18n="telemetryTitle">Live Sensors, PERCLOS &amp; Nearby Emergency</h2>
+          <button id="btnRefreshNearby" type="button" class="btn btn-sm" data-i18n="refreshNearby">Refresh Nearby</button>
+        </div>
+
+        <div class="grid-4">
+          <div class="station-card" style="display:block;">
+            <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
+              <span data-i18n="perclosLabel">60s Fatigue (PERCLOS)</span>
+              <span id="perclosValue">0%</span>
+            </div>
+            <div class="meter-track"><div id="perclosBar" class="meter-fill"></div></div>
+            <div class="meta-sub" id="yawnStatusText">Alertness optimal</div>
+          </div>
+
+          <div class="station-card" style="display:block;">
+            <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
+              <span data-i18n="gForceLabel">Impact G-Force</span>
+              <span id="gForceValue">0.00G / 4.0G</span>
+            </div>
+            <div class="meter-track"><div id="gForceBar" class="meter-fill"></div></div>
+            <div class="meta-sub" id="motionStatusText">Motion sensor ready</div>
+          </div>
+
+          <div class="station-card" style="display:block;">
+            <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
+              <span data-i18n="fireScoreLabel">Flame &amp; Flicker</span>
+              <span id="fireScoreValue">0%</span>
+            </div>
+            <div class="meter-track"><div id="fireScoreBar" class="meter-fill"></div></div>
+            <div class="meta-sub" id="fireStatusText">YCbCr flicker analysis active</div>
+          </div>
+
+          <div class="station-card" style="display:block;">
+            <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
+              <span data-i18n="gpsLabel">GPS Location</span>
+              <span id="speedValue">-- km/h</span>
+            </div>
+            <div id="gpsCoordsText" style="font-size:13px;margin:6px 0;font-weight:650;">Waiting for GPS...</div>
+            <div class="meta-sub" id="gpsAccuracyText">Enable location for nearby Police &amp; Fire</div>
+          </div>
+        </div>
+
+        <div class="grid-2 mt-12">
+          <div class="station-card">
+            <div>
+              <div class="meta-sub" data-i18n="nearbyPoliceLabel">Nearest Police</div>
+              <div id="nearestPoliceName" style="font-weight:750;">Fallback: 112</div>
+              <div id="nearestPoliceMeta" class="meta-sub">GPS search pending</div>
+            </div>
+            <div class="btn-row">
+              <a id="btnCallPoliceQuick" href="tel:112" class="btn btn-sm btn-danger">Call</a>
+              <a id="btnMapPoliceQuick" href="https://www.google.com/maps/search/police+station+near+me" class="btn btn-sm" data-i18n="openInMaps">Maps</a>
+            </div>
+          </div>
+
+          <div class="station-card">
+            <div>
+              <div class="meta-sub" data-i18n="nearbyFireLabel">Nearest Fire Brigade</div>
+              <div id="nearestFireName" style="font-weight:750;">Fallback: 101</div>
+              <div id="nearestFireMeta" class="meta-sub">GPS search pending</div>
+            </div>
+            <div class="btn-row">
+              <a id="btnCallFireQuick" href="tel:101" class="btn btn-sm btn-fire">Call</a>
+              <a id="btnMapFireQuick" href="https://www.google.com/maps/search/fire+station+near+me" class="btn btn-sm" data-i18n="openInMaps">Maps</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ALERTS & QUEUE -->
+    <section id="tab-dispatch" class="tab-panel">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <h2 style="margin:0;" data-i18n="dispatchQueueTitle">Active Emergency Dispatch Queue</h2>
+          <div class="btn-row">
+            <button id="btnCopySosMsg" type="button" class="btn btn-sm hidden">Copy SOS Message</button>
+            <button id="btnResetQueue" type="button" class="btn btn-sm btn-danger hidden" data-i18n="resetEmergencyBtn">RESET / END SOS</button>
+          </div>
+        </div>
+        <div id="dispatchMessageBox" class="pre-msg hidden" style="margin-bottom:10px;"></div>
+        <div id="dispatchQueueList">
+          <p class="meta-sub" data-i18n="dispatchEmpty">
+            No active dispatches. When an emergency triggers, every Call, WhatsApp, and SMS action appears here.
+          </p>
+        </div>
+      </div>
+
+      <div class="card mt-12">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <h2 style="margin:0;" data-i18n="eventLogTitle">Safety Event Log</h2>
+          <button id="btnClearLog" type="button" class="btn btn-sm" data-i18n="clearLog">Clear Log</button>
+        </div>
+        <div id="eventLogList" class="log-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CONTACTS & SERVICES -->
+    <section id="tab-contacts" class="tab-panel">
+      <div class="card">
+        <h2 data-i18n="contactsTitle">Emergency Contacts (Relatives)</h2>
+        <div id="contactsList"></div>
+
+        <div class="form-grid mt-12" style="padding-top:12px;border-top:1px solid var(--border);">
+          <div class="field">
+            <label for="newContactName" data-i18n="lblNewName">Name</label>
+            <input id="newContactName" type="text" placeholder="e.g. Mom / Brother" />
+          </div>
+          <div class="field">
+            <label for="newContactRelation" data-i18n="lblNewRelation">Relation</label>
+            <input id="newContactRelation" type="text" placeholder="e.g. Mother / Spouse" />
+          </div>
+          <div class="field">
+            <label for="newContactPhone" data-i18n="lblNewPhone">Phone (with country code)</label>
+            <input id="newContactPhone" type="tel" placeholder="+919876543210" />
+          </div>
+          <div class="field" style="justify-content:flex-end;">
+            <div class="btn-row" style="margin-bottom:6px;">
+              <label class="check-row"><input id="newContactCall" type="checkbox" checked /> Call</label>
+              <label class="check-row"><input id="newContactWa" type="checkbox" checked /> WhatsApp</label>
+              <label class="check-row"><input id="newContactSms" type="checkbox" checked /> SMS</label>
+            </div>
+            <button id="btnAddContact" type="button" class="btn btn-primary" data-i18n="addContact">Add Contact</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-12">
+        <h2 data-i18n="emergencyNumbersTitle">Police, Fire Brigade &amp; Ambulance</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label for="cfgCountryPreset" data-i18n="countryPresetLabel">Region Preset</label>
+            <select id="cfgCountryPreset">
+              <option value="IN">India (Police 112/100, Fire 101, Ambulance 108)</option>
+              <option value="US">USA / Canada (911)</option>
+              <option value="UK">UK (999)</option>
+              <option value="CUSTOM">Custom Numbers</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cfgPoliceNumber" data-i18n="policeNumberLabel">Police Fallback Number</label>
+            <input id="cfgPoliceNumber" type="tel" />
+          </div>
+          <div class="field">
+            <label for="cfgFireNumber" data-i18n="fireNumberLabel">Fire Brigade Number</label>
+            <input id="cfgFireNumber" type="tel" />
+          </div>
+          <div class="field">
+            <label for="cfgAmbulanceNumber" data-i18n="ambulanceNumberLabel">Ambulance Number</label>
+            <input id="cfgAmbulanceNumber" type="tel" />
+          </div>
+        </div>
+        <div class="mt-12">
+          <label class="check-row">
+            <input id="cfgPreferNearby" type="checkbox" />
+            <span data-i18n="preferNearbyPhone">Prefer GPS-found local station phone when available</span>
+          </label>
+        </div>
+        <div id="nearbyListDetail" class="mt-12"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CUSTOMIZE / SETTINGS -->
+    <section id="tab-settings" class="tab-panel">
+      <div class="card mt-12">
+        <h2 data-i18n="appUpdatesTitle">App Updates &amp; Android Permissions</h2>
+        <div id="nativePermSummary" class="meta-sub" style="margin-bottom:10px;">
+          Android Native Bridge: checking runtime permissions &amp; GitHub Releases version...
+        </div>
+        <div class="btn-row">
+          <button id="btnGrantAllPerms" type="button" class="btn btn-sky" data-i18n="grantAllPermsBtn">Grant All Permissions</button>
+          <button id="btnCheckUpdatesSettings" type="button" class="btn btn-primary" data-i18n="checkUpdatesBtn">Check App Update</button>
+          <a href="https://github.com/usae4544-art/rakshadrive-ai/releases/latest" class="btn">GitHub Releases</a>
+        </div>
+      </div>
+
+      <div class="card mt-12">
+        <h2 data-i18n="settingsDriverTitle">Driver &amp; Vehicle Profile</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label for="cfgDriverName" data-i18n="lblDriverName">Driver Name</label>
+            <input id="cfgDriverName" type="text" />
+          </div>
+          <div class="field">
+            <label for="cfgVehicleInfo" data-i18n="lblVehicleInfo">Vehicle Model / Plate</label>
+            <input id="cfgVehicleInfo" type="text" />
+          </div>
+          <div class="field">
+            <label for="cfgBloodGroup" data-i18n="lblBloodGroup">Blood Group / Medical Note</label>
+            <input id="cfgBloodGroup" type="text" placeholder="e.g. O+ / No allergies" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-12">
+        <h2 data-i18n="settingsDrowsyTitle">Eye-Closed &amp; Escalation Timings</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label for="cfgEyeAlarmSec" data-i18n="lblEyeAlarmSec">Eye-Closed Alarm Trigger (seconds, default 3s)</label>
+            <input id="cfgEyeAlarmSec" type="number" min="1" max="15" step="0.5" />
+          </div>
+          <div class="field">
+            <label for="cfgEyeCallSec" data-i18n="lblEyeCallSec">Escalation Auto-Call &amp; Msg Time (seconds, default 8s)</label>
+            <input id="cfgEyeCallSec" type="number" min="2" max="60" step="0.5" />
+          </div>
+          <div class="field">
+            <label for="cfgGraceSec" data-i18n="lblGraceSec">Cancel Grace Countdown Before Calling (seconds, 0 = instant)</label>
+            <input id="cfgGraceSec" type="number" min="0" max="20" step="1" />
+          </div>
+          <div class="field">
+            <label for="cfgEarThreshold" data-i18n="lblEarThreshold">Eye Sensitivity EAR Threshold (0.14 - 0.30)</label>
+            <input id="cfgEarThreshold" type="number" min="0.12" max="0.32" step="0.01" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-12">
+        <h2 data-i18n="settingsCrashFireTitle">Accident &amp; Fire Sensors</h2>
+        <div class="btn-row" style="margin-bottom:10px;">
+          <label class="check-row"><input id="cfgEnableEye" type="checkbox" /> Eye-Off Detector</label>
+          <label class="check-row"><input id="cfgEnableAccident" type="checkbox" /> Crash G-Force Detector</label>
+          <label class="check-row"><input id="cfgEnableFire" type="checkbox" /> Camera Fire/Flame Detector</label>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="cfgAccidentG" data-i18n="lblAccidentG">Accident G-Force Threshold (2.0G - 8.0G)</label>
+            <input id="cfgAccidentG" type="number" min="1.5" max="10" step="0.1" />
+          </div>
+          <div class="field">
+            <label for="cfgFireSens" data-i18n="lblFireSens">Fire Sensitivity</label>
+            <select id="cfgFireSens">
+              <option value="low">Low (Strict flame flicker)</option>
+              <option value="medium">Medium (Balanced)</option>
+              <option value="high">High (Fast response)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cfgFireSustain" data-i18n="lblFireSustain">Fire Sustain Time (seconds)</label>
+            <input id="cfgFireSustain" type="number" min="1" max="10" step="0.5" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-12">
+        <h2 data-i18n="settingsAlarmTitle">Alarm Sound &amp; Alerts</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label for="cfgAlarmSound" data-i18n="lblAlarmSound">Alarm Sound Style</label>
+            <select id="cfgAlarmSound">
+              <option value="siren">Emergency Siren</option>
+              <option value="horn">Dual Car Horn</option>
+              <option value="pulse">High-Pitch Cockpit Pulse</option>
+              <option value="fire">Fire Brigade Klaxon</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cfgAlarmVolume"><span data-i18n="lblAlarmVolume">Alarm Volume</span> (<span id="lblVolumePct">88%</span>)</label>
+            <input id="cfgAlarmVolume" type="range" min="0.1" max="1" step="0.05" />
+          </div>
+        </div>
+        <div class="btn-row mt-12">
+          <label class="check-row"><input id="cfgVoiceAlerts" type="checkbox" /> Voice Alerts</label>
+          <label class="check-row"><input id="cfgScreenFlash" type="checkbox" /> Red/Orange Screen Flash</label>
+          <label class="check-row"><input id="cfgVibrate" type="checkbox" /> Device Vibration</label>
+          <button id="btnTestAlarm" type="button" class="btn btn-sm btn-amber" data-i18n="testAlarmBtn">Test Siren</button>
+        </div>
+      </div>
+
+      <div class="card mt-12">
+        <h2 data-i18n="settingsRoutingTitle">Auto-Action Rules per Emergency</h2>
+        <div style="overflow-x:auto;">
+          <table class="routing-table">
+            <thead>
+              <tr>
+                <th>Trigger</th>
+                <th>Call Relatives</th>
+                <th>WhatsApp</th>
+                <th>SMS</th>
+                <th>Call Police</th>
+                <th>Call Fire Brigade</th>
+                <th>Call Ambulance</th>
+              </tr>
+            </thead>
+            <tbody id="routingTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card mt-12">
+        <h2 data-i18n="settingsTemplateTitle">SOS Message Template &amp; Automation</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label for="cfgAutomationMode" data-i18n="lblAutomationMode">Automation Mode</label>
+            <select id="cfgAutomationMode">
+              <option value="safe_test">Safe Test Mode (Simulate calls/SOS safely)</option>
+              <option value="device_links">Live Device Triggers (tel:, sms:, WhatsApp deep links)</option>
+              <option value="cloud_relay">Cloud Relay API (Auto-send via Server Webhook / Twilio)</option>
+              <option value="android_native">Android Native APK Bridge (Direct CALL_PHONE &amp; SEND_SMS)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="cfgRelayEndpoint">Server Relay Endpoint (default /api/dispatch)</label>
+            <input id="cfgRelayEndpoint" type="text" />
+          </div>
+          <div class="field">
+            <label for="cfgWebhookUrl">Optional Custom Webhook URL</label>
+            <input id="cfgWebhookUrl" type="url" placeholder="https://your-webhook.example/sos" />
+          </div>
+          <div class="field">
+            <label for="cfgTwilioSid">Optional Twilio Account SID (for Cloud Relay)</label>
+            <input id="cfgTwilioSid" type="text" placeholder="AC..." />
+          </div>
+          <div class="field">
+            <label for="cfgTwilioToken">Optional Twilio Auth Token</label>
+            <input id="cfgTwilioToken" type="password" placeholder="••••••••" />
+          </div>
+          <div class="field">
+            <label for="cfgTwilioSmsFrom">Twilio SMS/Voice From Number</label>
+            <input id="cfgTwilioSmsFrom" type="tel" placeholder="+1..." />
+          </div>
+          <div class="field">
+            <label for="cfgTwilioWaFrom">Twilio WhatsApp From</label>
+            <input id="cfgTwilioWaFrom" type="text" placeholder="whatsapp:+14155238886" />
+          </div>
+        </div>
+
+        <div class="field mt-12">
+          <label for="cfgMessageTemplate">
+            <span data-i18n="lblMessageTemplate">SOS Message Template</span> ({eventType}, {driverName}, {vehicleInfo}, {bloodGroup}, {detail}, {mapsLink}, {lat}, {lng}, {time})
+          </label>
+          <textarea id="cfgMessageTemplate"></textarea>
+        </div>
+
+        <div class="btn-row mt-12">
+          <button id="btnSaveSettings" type="button" class="btn btn-primary" data-i18n="saveSettings">Save Settings</button>
+          <button id="btnResetDefaults" type="button" class="btn btn-danger" data-i18n="resetDefaults">Reset Defaults</button>
+          <button id="btnExportJson" type="button" class="btn" data-i18n="exportSettings">Export JSON</button>
+          <label class="btn" style="cursor:pointer;">
+            <span data-i18n="importSettings">Import JSON</span>
+            <input id="inputImportJson" type="file" accept="application/json" class="hidden" />
+          </label>
+        </div>
+        <div id="resetConfirmBar" class="hidden mt-12" style="padding:10px;border:1px solid var(--red);border-radius:10px;background:rgba(239,68,68,0.12);">
+          <span>Reset all settings, contacts, and thresholds back to defaults?</span>
+          <div class="btn-row" style="margin-top:8px;">
+            <button id="btnConfirmResetYes" type="button" class="btn btn-sm btn-danger">Yes, Reset Now</button>
+            <button id="btnConfirmResetNo" type="button" class="btn btn-sm">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+(function() {
+'use strict';
+// === i18n.js ===
+const TRANSLATIONS = {
+  en: {
+    appTitle: 'RakshaDrive AI',
+    appSubtitle: 'Smart Driver Suraksha Co-Pilot',
+    safeTestBadge: 'SAFE TEST MODE',
+    liveModeBadge: 'LIVE TRIGGER MODE',
+    cloudModeBadge: 'CLOUD RELAY MODE',
+    nativeModeBadge: 'ANDROID NATIVE BRIDGE',
+    tabCockpit: 'Cockpit',
+    tabDispatch: 'Alerts & Queue',
+    tabContacts: 'Contacts & Services',
+    tabSettings: 'Customize',
+    startDriving: 'Start RakshaDrive',
+    stopDriving: 'Stop Monitoring',
+    statusIdle: 'STANDBY — Press Start',
+    statusMonitoring: 'MONITORING — Safe Driving',
+    statusEyesClosing: 'WARNING — Eyes Closing!',
+    statusDrowsyAlarm: 'WAKE UP! EYES CLOSED ALARM!',
+    statusEscalationGrace: 'ESCALATING — Auto-Call & SOS Soon!',
+    statusAccidentGrace: 'CRASH DETECTED! SOS Countdown',
+    statusFireGrace: 'FIRE DETECTED! Fire Brigade Countdown',
+    statusEmergencyActive: 'EMERGENCY SOS DISPATCHED',
+    awakeBtn: "I'M AWAKE — CANCEL ALARM",
+    falseAlarmBtn: "FALSE ALARM — I'M OK",
+    resetEmergencyBtn: 'RESET / END SOS',
+    cameraTitle: 'Driver / Dash Vision HUD',
+    eyeTimerLabel: 'Eye Closed Timer',
+    alarmAtLabel: 'Alarm at',
+    callAtLabel: 'Auto-Call at',
+    eyeStateOpen: 'EYES OPEN',
+    eyeStateClosed: 'EYES CLOSED',
+    eyeStateNoFace: 'NO FACE / DEMO MODE',
+    calibrateEyes: 'Calibrate Open Eyes',
+    switchCamera: 'Flip Camera',
+    enableMotion: 'Enable Crash Sensor',
+    motionActive: 'Crash Sensor Active',
+    holdEyeSim: 'Hold to Sim Eye-Off',
+    toggleEyeSimOff: 'Auto Eye-Off Sim: OFF',
+    toggleEyeSimOn: 'Auto Eye-Off Sim: ON',
+    simAccident: 'Sim Accident (4.5G)',
+    simFire: 'Sim Fire Flame',
+    manualSos: 'Police / SOS',
+    manualFireSos: 'Fire Brigade SOS',
+    telemetryTitle: 'Live Sensors, PERCLOS & Nearby Emergency',
+    gForceLabel: 'Impact G-Force',
+    fireScoreLabel: 'Flame & Flicker',
+    perclosLabel: '60s Fatigue (PERCLOS)',
+    gpsLabel: 'GPS Location',
+    nearbyPoliceLabel: 'Nearest Police',
+    nearbyFireLabel: 'Nearest Fire Brigade',
+    refreshNearby: 'Refresh Nearby',
+    openInMaps: 'Maps',
+    dispatchQueueTitle: 'Active Emergency Dispatch Queue',
+    dispatchEmpty: 'No active dispatches. When an emergency triggers, every Call, WhatsApp, and SMS action appears here.',
+    eventLogTitle: 'Safety Event Log',
+    clearLog: 'Clear Log',
+    contactsTitle: 'Emergency Contacts (Relatives)',
+    lblNewName: 'Name',
+    lblNewRelation: 'Relation',
+    lblNewPhone: 'Phone (with country code)',
+    addContact: 'Add Contact',
+    emergencyNumbersTitle: 'Police, Fire Brigade & Ambulance',
+    countryPresetLabel: 'Region Preset',
+    policeNumberLabel: 'Police Fallback Number',
+    fireNumberLabel: 'Fire Brigade Number',
+    ambulanceNumberLabel: 'Ambulance Number',
+    preferNearbyPhone: 'Prefer GPS-found local station phone when available',
+    settingsDriverTitle: 'Driver & Vehicle Profile',
+    lblDriverName: 'Driver Name',
+    lblVehicleInfo: 'Vehicle Model / Plate',
+    lblBloodGroup: 'Blood Group / Medical Note',
+    settingsDrowsyTitle: 'Eye-Closed & Escalation Timings',
+    lblEyeAlarmSec: 'Eye-Closed Alarm Trigger (seconds, default 3s)',
+    lblEyeCallSec: 'Escalation Auto-Call & Msg Time (seconds, default 8s)',
+    lblGraceSec: 'Cancel Grace Countdown Before Calling (seconds, 0 = instant)',
+    lblEarThreshold: 'Eye Sensitivity EAR Threshold (0.14 - 0.30)',
+    settingsCrashFireTitle: 'Accident & Fire Sensors',
+    lblAccidentG: 'Accident G-Force Threshold (2.0G - 8.0G)',
+    lblFireSens: 'Fire Sensitivity',
+    lblFireSustain: 'Fire Sustain Time (seconds)',
+    settingsAlarmTitle: 'Alarm Sound & Alerts',
+    lblAlarmSound: 'Alarm Sound Style',
+    lblAlarmVolume: 'Alarm Volume',
+    settingsRoutingTitle: 'Auto-Action Rules per Emergency',
+    settingsTemplateTitle: 'SOS Message Template & Automation',
+    lblAutomationMode: 'Automation Mode',
+    lblMessageTemplate: 'SOS Message Template',
+    saveSettings: 'Save Settings',
+    resetDefaults: 'Reset Defaults',
+    exportSettings: 'Export JSON',
+    importSettings: 'Import JSON',
+    testAlarmBtn: 'Test Siren',
+    voiceDrowsy: 'Wake up! Your eyes are closed. Please focus on the road!',
+    voicePerclos: 'High fatigue detected! Please take a short driving break soon.',
+    voiceEscalation: 'Critical alert! Driver unresponsive. Calling relatives and nearby police!',
+    voiceAccident: 'Crash impact detected! Preparing emergency SOS calls and messages!',
+    voiceFire: 'Fire detected! Preparing call to Fire Brigade and alerting relatives!',
+    calibratingMsg: 'Calibrating open-eye baseline... Look straight at the camera for 1.5s.',
+    calibratedMsg: 'Personalized eye calibration saved!',
+    settingsSavedMsg: 'All custom settings saved.',
+    checkUpdatesBtn: 'Check App Update',
+    grantAllPermsBtn: 'Grant All Permissions',
+    appUpdatesTitle: 'App Updates & Android Permissions',
+  },
+  hi: {
+    appTitle: 'RakshaDrive AI',
+    appSubtitle: 'Smart Driver Suraksha Co-Pilot',
+    safeTestBadge: 'SAFE TEST MODE',
+    liveModeBadge: 'LIVE CALL/MSG MODE',
+    cloudModeBadge: 'AUTO CLOUD RELAY',
+    nativeModeBadge: 'ANDROID NATIVE APP',
+    tabCockpit: 'Drive HUD',
+    tabDispatch: 'Call & Msg Queue',
+    tabContacts: 'Relatives & Police',
+    tabSettings: 'Customize',
+    startDriving: 'Drive Guard Shuru Karein',
+    stopDriving: 'Monitoring Band Karein',
+    statusIdle: 'STANDBY — Start Dabayein',
+    statusMonitoring: 'SAFE DRIVING — Nigrani Chalu',
+    statusEyesClosing: 'CHETAVNI — Aankh Band Ho Rahi Hai!',
+    statusDrowsyAlarm: 'JAAGIYE! AANKH BAND ALARM!',
+    statusEscalationGrace: 'ESCALATION — Call & WhatsApp Hone Wala Hai!',
+    statusAccidentGrace: 'ACCIDENT DETECTED! SOS Countdown',
+    statusFireGrace: 'AAG / FIRE DETECTED! Fire Brigade Countdown',
+    statusEmergencyActive: 'EMERGENCY SOS BHEJA JA CHUKA HAI',
+    awakeBtn: 'MAIN JAAG RAHA HOON — ALARM BAND',
+    falseAlarmBtn: 'SAB THEEK HAI — CANCEL SOS',
+    resetEmergencyBtn: 'SOS RESET KAREIN',
+    cameraTitle: 'Driver / Dash Vision HUD',
+    eyeTimerLabel: 'Aankh Band Samay',
+    alarmAtLabel: 'Alarm',
+    callAtLabel: 'Auto-Call',
+    eyeStateOpen: 'AANKH KHULI',
+    eyeStateClosed: 'AANKH BAND',
+    eyeStateNoFace: 'CHEFRA / DEMO HUD',
+    calibrateEyes: 'Aankh Calibrate Karein',
+    switchCamera: 'Camera Badlein',
+    enableMotion: 'Crash Sensor Chalu Karein',
+    motionActive: 'Crash Sensor Chalu',
+    holdEyeSim: 'Daba Kar Eye-Off Test',
+    toggleEyeSimOff: 'Auto Eye-Off Test: OFF',
+    toggleEyeSimOn: 'Auto Eye-Off Test: ON',
+    simAccident: 'Test Accident (4.5G)',
+    simFire: 'Test Fire / Aag',
+    manualSos: 'Police / SOS',
+    manualFireSos: 'Fire Brigade SOS',
+    telemetryTitle: 'Live Sensors, PERCLOS aur Nazdeeki Police / Fire',
+    gForceLabel: 'Jhatka (G-Force)',
+    fireScoreLabel: 'Aag / Flame Flicker',
+    perclosLabel: '60s Thakan (PERCLOS)',
+    gpsLabel: 'GPS Location',
+    nearbyPoliceLabel: 'Nazdeeki Police Station',
+    nearbyFireLabel: 'Nazdeeki Fire Brigade',
+    refreshNearby: 'Nearby Khojein',
+    openInMaps: 'Maps',
+    dispatchQueueTitle: 'Auto Call, WhatsApp & SMS Queue',
+    dispatchEmpty: 'Abhi koi alert nahi hai. Emergency hone par sabhi Call, WhatsApp aur SMS yahan dikhenge.',
+    eventLogTitle: 'Safety History Log',
+    clearLog: 'Log Saaf Karein',
+    contactsTitle: 'Parivar / Relatives Contacts',
+    lblNewName: 'Naam',
+    lblNewRelation: 'Rishta (Relation)',
+    lblNewPhone: 'Mobile Number (+91 ke saath)',
+    addContact: 'Relative Jodein',
+    emergencyNumbersTitle: 'Police, Fire Brigade aur Ambulance',
+    countryPresetLabel: 'Desh Preset',
+    policeNumberLabel: 'Police Number',
+    fireNumberLabel: 'Fire Brigade Number',
+    ambulanceNumberLabel: 'Ambulance Number',
+    preferNearbyPhone: 'GPS se mile nazdeeki station ka phone pehle use karein',
+    settingsDriverTitle: 'Driver aur Gaadi ki Jankari',
+    lblDriverName: 'Driver ka Naam',
+    lblVehicleInfo: 'Gaadi Model / Number Plate',
+    lblBloodGroup: 'Blood Group / Medical Note',
+    settingsDrowsyTitle: 'Aankh Band Alarm aur Call Time',
+    lblEyeAlarmSec: 'Aankh Band Alarm Time (seconds, default 3s)',
+    lblEyeCallSec: 'Auto-Call aur WhatsApp Time (seconds, default 8s)',
+    lblGraceSec: 'Call Se Pehle Cancel Countdown (seconds, 0 = turant)',
+    lblEarThreshold: 'Eye Sensitivity EAR Threshold (0.14 - 0.30)',
+    settingsCrashFireTitle: 'Accident aur Fire Sensor Settings',
+    lblAccidentG: 'Accident G-Force Threshold (2.0G - 8.0G)',
+    lblFireSens: 'Fire / Aag Sensitivity',
+    lblFireSustain: 'Aag Kitni Der Dikhne Par Alert (seconds)',
+    settingsAlarmTitle: 'Alarm Awaz aur Voice Alerts',
+    lblAlarmSound: 'Alarm Sound Style',
+    lblAlarmVolume: 'Alarm Volume',
+    settingsRoutingTitle: 'Kis Emergency par Kise Call/Msg Karein',
+    settingsTemplateTitle: 'SOS Message Template aur Automation',
+    lblAutomationMode: 'Automation Mode',
+    lblMessageTemplate: 'SOS Message Template',
+    saveSettings: 'Settings Save Karein',
+    resetDefaults: 'Default Wapas Laayein',
+    exportSettings: 'Backup Export',
+    importSettings: 'Backup Import',
+    testAlarmBtn: 'Alarm Test',
+    voiceDrowsy: 'Jaagiye! Aapki aankhein band hain. Kripya gaadi par dhyan dein!',
+    voicePerclos: 'Aapko zyada thakan lag rahi hai. Kripya thodi der break lein!',
+    voiceEscalation: 'Khatra! Driver jawab nahi de raha. Parivar aur nazdeeki police ko call ho raha hai!',
+    voiceAccident: 'Accident detect hua hai! Parivar aur police ko alert bheja ja raha hai!',
+    voiceFire: 'Gaadi mein aag detect hui hai! Fire Brigade aur parivar ko call ho raha hai!',
+    calibratingMsg: 'Camera ki taraf seedha dekhein (1.5s) — aankh calibrate ho rahi hai...',
+    calibratedMsg: 'Aankh calibration save ho gaya!',
+    settingsSavedMsg: 'Aapki sabhi custom settings save ho gayi hain.',
+    checkUpdatesBtn: 'App Update Check Karein',
+    grantAllPermsBtn: 'Sabhi Permissions Dein',
+    appUpdatesTitle: 'App Update aur Android Permissions',
+  },
+};
+
+function t(lang, key) {
+  const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
+  return dict[key] ?? TRANSLATIONS.en[key] ?? key;
+}
+
+// === config.js ===
+const STORAGE_KEY = 'rakshadrive_ai_settings_v2';
+
+const COUNTRY_PRESETS = {
+  IN: {
+    label: 'India (Police 112/100, Fire 101, Ambulance 108)',
+    policeNumber: '112',
+    fireNumber: '101',
+    ambulanceNumber: '108',
+  },
+  US: {
+    label: 'USA / Canada (911)',
+    policeNumber: '911',
+    fireNumber: '911',
+    ambulanceNumber: '911',
+  },
+  UK: {
+    label: 'UK (999)',
+    policeNumber: '999',
+    fireNumber: '999',
+    ambulanceNumber: '999',
+  },
+  CUSTOM: {
+    label: 'Custom Numbers',
+    policeNumber: '112',
+    fireNumber: '101',
+    ambulanceNumber: '108',
+  },
+};
+
+const DEFAULT_TEMPLATE =
+  '🚨 EMERGENCY ({eventType})! Driver: {driverName} | Vehicle: {vehicleInfo} | Blood: {bloodGroup}. {detail}. Live Location: {mapsLink} ({lat}, {lng}) at {time}. Please respond immediately!';
+
+function createDefaultConfig() {
+  return {
+    language: 'en',
+    automationMode: 'safe_test', // 'safe_test' | 'device_links' | 'cloud_relay' | 'android_native'
+    driverName: 'Driver',
+    vehicleInfo: 'Personal Car',
+    bloodGroup: 'O+',
+    eyeAlarmSeconds: 3.0,
+    eyeCallSeconds: 8.0,
+    graceSeconds: 4.0,
+    eyeResetMs: 700,
+    earThreshold: 0.21,
+    cvDropRatio: 0.72,
+    perclosWarnPercent: 25,
+    enableEyeDetector: true,
+    enableAccidentDetector: true,
+    enableFireDetector: true,
+    accidentThresholdG: 4.0,
+    fireSensitivity: 'medium', // 'low' | 'medium' | 'high'
+    fireSustainSeconds: 2.5,
+    alarmSound: 'siren', // 'siren' | 'horn' | 'pulse' | 'fire'
+    alarmVolume: 0.88,
+    voiceAlerts: true,
+    screenFlash: true,
+    vibrateEnabled: true,
+    countryPreset: 'IN',
+    policeNumber: '112',
+    fireNumber: '101',
+    ambulanceNumber: '108',
+    preferNearbyStationPhone: true,
+    messageTemplate: DEFAULT_TEMPLATE,
+    contacts: [
+      {
+        id: 'rel-1',
+        name: 'Home / Family',
+        relation: 'Family',
+        phone: '+919876543210',
+        call: true,
+        whatsapp: true,
+        sms: true,
+      },
+      {
+        id: 'rel-2',
+        name: 'Emergency Contact 2',
+        relation: 'Relative',
+        phone: '+919811112233',
+        call: true,
+        whatsapp: true,
+        sms: true,
+      },
+    ],
+    routing: {
+      drowsy: {
+        callRelatives: true,
+        whatsappRelatives: true,
+        smsRelatives: true,
+        callPolice: true,
+        callFire: false,
+        callAmbulance: false,
+      },
+      accident: {
+        callRelatives: true,
+        whatsappRelatives: true,
+        smsRelatives: true,
+        callPolice: true,
+        callFire: false,
+        callAmbulance: true,
+      },
+      fire: {
+        callRelatives: true,
+        whatsappRelatives: true,
+        smsRelatives: true,
+        callPolice: true,
+        callFire: true,
+        callAmbulance: false,
+      },
+    },
+    relay: {
+      endpointUrl: '/api/dispatch',
+      webhookUrl: '',
+      twilioAccountSid: '',
+      twilioAuthToken: '',
+      twilioSmsFrom: '',
+      twilioWhatsappFrom: '',
+    },
+  };
+}
+
+function sanitizeConfig(raw = {}) {
+  const base = createDefaultConfig();
+  const merged = {
+    ...base,
+    ...raw,
+    routing: {
+      drowsy: { ...base.routing.drowsy, ...(raw.routing?.drowsy || {}) },
+      accident: { ...base.routing.accident, ...(raw.routing?.accident || {}) },
+      fire: { ...base.routing.fire, ...(raw.routing?.fire || {}) },
+    },
+    relay: {
+      ...base.relay,
+      ...(raw.relay || {}),
+    },
+  };
+
+  merged.eyeAlarmSeconds = Math.max(1, Math.min(15, Number(merged.eyeAlarmSeconds) || 3));
+  merged.eyeCallSeconds = Math.max(
+    merged.eyeAlarmSeconds + 1,
+    Math.min(60, Number(merged.eyeCallSeconds) || 8)
+  );
+  merged.graceSeconds = Math.max(0, Math.min(20, Number(merged.graceSeconds) ?? 4));
+  merged.accidentThresholdG = Math.max(1.5, Math.min(10, Number(merged.accidentThresholdG) || 4.0));
+  merged.fireSustainSeconds = Math.max(1, Math.min(10, Number(merged.fireSustainSeconds) || 2.5));
+  merged.alarmVolume = Math.max(0.1, Math.min(1, Number(merged.alarmVolume) || 0.88));
+  merged.earThreshold = Math.max(0.12, Math.min(0.32, Number(merged.earThreshold) || 0.21));
+  merged.cvDropRatio = Math.max(0.45, Math.min(0.92, Number(merged.cvDropRatio) || 0.72));
+
+  if (!Array.isArray(merged.contacts)) {
+    merged.contacts = base.contacts;
+  } else {
+    merged.contacts = merged.contacts
+      .filter((c) => c && typeof c === 'object')
+      .map((c, idx) => ({
+        id: String(c.id || `rel-${idx + 1}`),
+        name: String(c.name || 'Relative').trim(),
+        relation: String(c.relation || 'Relative').trim(),
+        phone: String(c.phone || '').trim(),
+        call: Boolean(c.call),
+        whatsapp: Boolean(c.whatsapp),
+        sms: Boolean(c.sms),
+      }));
+  }
+
+  return merged;
+}
+
+function loadConfig() {
+  try {
+    const raw = globalThis.localStorage?.getItem(STORAGE_KEY);
+    if (!raw) return createDefaultConfig();
+    return sanitizeConfig(JSON.parse(raw));
+  } catch {
+    return createDefaultConfig();
+  }
+}
+
+function saveConfig(config) {
+  const clean = sanitizeConfig(config);
+  try {
+    globalThis.localStorage?.setItem(STORAGE_KEY, JSON.stringify(clean));
+  } catch {
+    // Ignore storage quota errors in restricted sandboxes
+  }
+  return clean;
+}
+
+function formatEmergencyMessage(config, context = {}) {
+  const template = config.messageTemplate?.trim() || DEFAULT_TEMPLATE;
+  const lat = context.lat != null ? Number(context.lat).toFixed(5) : 'Unknown';
+  const lng = context.lng != null ? Number(context.lng).toFixed(5) : 'Unknown';
+  const hasCoords = context.lat != null && context.lng != null;
+  const mapsLink = hasCoords
+    ? `https://maps.google.com/?q=${Number(context.lat).toFixed(5)},${Number(context.lng).toFixed(5)}`
+    : 'GPS unavailable';
+  const timeStr = context.time || new Date().toLocaleTimeString();
+
+  const vars = {
+    eventType: context.eventType || 'EMERGENCY',
+    driverName: config.driverName || 'Driver',
+    vehicleInfo: config.vehicleInfo || 'Vehicle',
+    bloodGroup: config.bloodGroup || 'N/A',
+    detail: context.detail || 'Immediate assistance needed',
+    duration: context.duration != null ? `${Number(context.duration).toFixed(1)}s` : 'N/A',
+    lat,
+    lng,
+    mapsLink,
+    time: timeStr,
+    policeNumber: config.policeNumber || '112',
+    fireNumber: config.fireNumber || '101',
+  };
+
+  return template.replace(/\{(\w+)\}/g, (_, key) =>
+    Object.prototype.hasOwnProperty.call(vars, key) ? String(vars[key]) : `{${key}}`
+  );
+}
+
+// === state-machine.js ===
+const STATES = {
+  IDLE: 'IDLE',
+  MONITORING: 'MONITORING',
+  EYES_CLOSING: 'EYES_CLOSING',
+  DROWSY_ALARM: 'DROWSY_ALARM',
+  ESCALATION_GRACE: 'ESCALATION_GRACE',
+  ACCIDENT_GRACE: 'ACCIDENT_GRACE',
+  FIRE_GRACE: 'FIRE_GRACE',
+  EMERGENCY_ACTIVE: 'EMERGENCY_ACTIVE',
+};
+
+class SafetyStateMachine {
+  constructor() {
+    this.resetAll();
+  }
+
+  resetAll() {
+    this.state = STATES.IDLE;
+    this.lastEyeTickMs = null;
+    this.lastGraceTickMs = null;
+    this.eyeClosedMs = 0;
+    this.eyeOpenStableMs = 0;
+    this.graceRemainingMs = 0;
+    this.pendingTrigger = null;
+    this.pendingDetail = '';
+    this.activeEmergency = null;
+  }
+
+  start(nowMs = Date.now()) {
+    this.resetAll();
+    this.state = STATES.MONITORING;
+    this.lastEyeTickMs = nowMs;
+    return [{ type: 'MONITORING_STARTED' }];
+  }
+
+  stop() {
+    this.resetAll();
+    return [{ type: 'MONITORING_STOPPED' }];
+  }
+
+  isGraceState() {
+    return (
+      this.state === STATES.ESCALATION_GRACE ||
+      this.state === STATES.ACCIDENT_GRACE ||
+      this.state === STATES.FIRE_GRACE
+    );
+  }
+
+  stepEyeObservation(obs, config) {
+    const events = [];
+    const nowMs = obs.nowMs ?? Date.now();
+
+    if (
+      this.state === STATES.IDLE ||
+      this.state === STATES.ACCIDENT_GRACE ||
+      this.state === STATES.FIRE_GRACE ||
+      this.state === STATES.EMERGENCY_ACTIVE
+    ) {
+      this.lastEyeTickMs = nowMs;
+      return events;
+    }
+
+    const prevTick = this.lastEyeTickMs ?? nowMs;
+    const dt = Math.max(0, Math.min(1000, nowMs - prevTick));
+    this.lastEyeTickMs = nowMs;
+
+    if (!config.enableEyeDetector) {
+      return events;
+    }
+
+    if (obs.faceDetected && obs.eyesClosed) {
+      this.eyeOpenStableMs = 0;
+      this.eyeClosedMs += dt;
+    } else if (obs.faceDetected && !obs.eyesClosed) {
+      this.eyeOpenStableMs += dt;
+      if (this.eyeOpenStableMs >= (config.eyeResetMs ?? 700)) {
+        const wasAlarmOrClosing =
+          this.state === STATES.EYES_CLOSING ||
+          this.state === STATES.DROWSY_ALARM ||
+          this.state === STATES.ESCALATION_GRACE;
+        this.eyeClosedMs = 0;
+        if (wasAlarmOrClosing) {
+          this.state = STATES.MONITORING;
+          this.graceRemainingMs = 0;
+          this.pendingTrigger = null;
+          events.push({ type: 'DRIVER_RECOVERED' });
+        }
+      }
+      return events;
+    } else {
+      return events;
+    }
+
+    if (this.state === STATES.ESCALATION_GRACE) {
+      return events;
+    }
+
+    const closedSec = this.eyeClosedMs / 1000;
+    const alarmSec = config.eyeAlarmSeconds ?? 3.0;
+    const callSec = config.eyeCallSeconds ?? 8.0;
+
+    if (closedSec >= callSec) {
+      return this.#enterGraceOrDispatch(
+        'drowsy',
+        `Eyes closed continuously for ${closedSec.toFixed(1)}s`,
+        closedSec,
+        nowMs,
+        config,
+        events
+      );
+    }
+
+    if (closedSec >= alarmSec) {
+      if (this.state !== STATES.DROWSY_ALARM) {
+        this.state = STATES.DROWSY_ALARM;
+        events.push({ type: 'DROWSY_ALARM_STARTED', closedSec });
+      }
+    } else if (closedSec >= 0.4) {
+      if (this.state === STATES.MONITORING) {
+        this.state = STATES.EYES_CLOSING;
+      }
+    }
+
+    return events;
+  }
+
+  triggerAccident({ gForce, nowMs = Date.now(), detail }, config) {
+    if (this.state === STATES.IDLE) {
+      this.state = STATES.MONITORING;
+    }
+    if (this.state === STATES.ACCIDENT_GRACE || this.state === STATES.EMERGENCY_ACTIVE) {
+      return [];
+    }
+    const msg = detail || `Severe impact detected (${Number(gForce || 0).toFixed(2)}G)`;
+    return this.#enterGraceOrDispatch('accident', msg, null, nowMs, config, []);
+  }
+
+  triggerFire({ confidence, nowMs = Date.now(), detail }, config) {
+    if (this.state === STATES.IDLE) {
+      this.state = STATES.MONITORING;
+    }
+    if (this.state === STATES.FIRE_GRACE || this.state === STATES.EMERGENCY_ACTIVE) {
+      return [];
+    }
+    const msg =
+      detail ||
+      `Fire / flame signature detected (${Math.round((confidence ?? 1) * 100)}% confidence)`;
+    return this.#enterGraceOrDispatch('fire', msg, null, nowMs, config, []);
+  }
+
+  triggerManualSos(triggerType, nowMs = Date.now()) {
+    const type = triggerType === 'fire' ? 'fire' : 'accident';
+    const msg =
+      type === 'fire'
+        ? 'Manual Fire Brigade SOS triggered by driver'
+        : 'Manual Emergency SOS triggered by driver';
+    this.state = STATES.EMERGENCY_ACTIVE;
+    this.graceRemainingMs = 0;
+    this.pendingTrigger = type;
+    this.pendingDetail = msg;
+    this.activeEmergency = { triggerType: type, detail: msg, triggeredAtMs: nowMs };
+    return [{ type: 'DISPATCH_EMERGENCY', triggerType: type, detail: msg }];
+  }
+
+  tickGrace(nowMs = Date.now()) {
+    if (!this.isGraceState()) {
+      this.lastGraceTickMs = nowMs;
+      return [];
+    }
+    const prev = this.lastGraceTickMs ?? nowMs;
+    const dt = Math.max(0, Math.min(1000, nowMs - prev));
+    this.lastGraceTickMs = nowMs;
+    this.graceRemainingMs = Math.max(0, this.graceRemainingMs - dt);
+
+    if (this.graceRemainingMs <= 0) {
+      const triggerType = this.pendingTrigger || 'drowsy';
+      const detail = this.pendingDetail || 'Driver unresponsive';
+      const durationSec = triggerType === 'drowsy' ? this.eyeClosedMs / 1000 : null;
+      this.state = STATES.EMERGENCY_ACTIVE;
+      this.activeEmergency = {
+        triggerType,
+        detail,
+        durationSec,
+        triggeredAtMs: nowMs,
+      };
+      return [{ type: 'DISPATCH_EMERGENCY', triggerType, detail, durationSec }];
+    }
+    return [];
+  }
+
+  cancelAlert(nowMs = Date.now()) {
+    if (this.state === STATES.IDLE) return [];
+    const prev = this.state;
+    this.eyeClosedMs = 0;
+    this.eyeOpenStableMs = 0;
+    this.graceRemainingMs = 0;
+    this.pendingTrigger = null;
+    this.pendingDetail = '';
+    this.activeEmergency = null;
+    this.lastEyeTickMs = nowMs;
+    this.lastGraceTickMs = nowMs;
+    this.state = STATES.MONITORING;
+    return [{ type: 'ALERT_CANCELLED', previousState: prev }];
+  }
+
+  #enterGraceOrDispatch(triggerType, detail, durationSec, nowMs, config, events) {
+    const graceMs = Math.round((config.graceSeconds ?? 4) * 1000);
+    this.pendingTrigger = triggerType;
+    this.pendingDetail = detail;
+    this.lastGraceTickMs = nowMs;
+
+    if (graceMs <= 0) {
+      this.state = STATES.EMERGENCY_ACTIVE;
+      this.graceRemainingMs = 0;
+      this.activeEmergency = { triggerType, detail, durationSec, triggeredAtMs: nowMs };
+      events.push({ type: 'DISPATCH_EMERGENCY', triggerType, detail, durationSec });
+      return events;
+    }
+
+    this.graceRemainingMs = graceMs;
+    if (triggerType === 'drowsy') {
+      this.state = STATES.ESCALATION_GRACE;
+    } else if (triggerType === 'accident') {
+      this.state = STATES.ACCIDENT_GRACE;
+    } else {
+      this.state = STATES.FIRE_GRACE;
+    }
+    events.push({
+      type: 'GRACE_STARTED',
+      triggerType,
+      detail,
+      graceSeconds: graceMs / 1000,
+    });
+    return events;
+  }
+}
+
+// === detectors.js ===
+const LEFT_EYE_INDICES = [33, 160, 158, 133, 153, 144];
+const RIGHT_EYE_INDICES = [362, 385, 387, 263, 373, 380];
+const MOUTH_INDICES = [78, 308, 13, 14];
+
+function dist2D(a, b) {
+  return Math.hypot((a.x ?? 0) - (b.x ?? 0), (a.y ?? 0) - (b.y ?? 0));
+}
+
+function computeSingleEyeEAR(landmarks, indices) {
+  const [p1, p2, p3, p4, p5, p6] = indices.map((idx) => landmarks[idx]);
+  if (!p1 || !p2 || !p3 || !p4 || !p5 || !p6) return null;
+  const horiz = dist2D(p1, p4);
+  if (horiz <= 1e-6) return null;
+  const vert = dist2D(p2, p6) + dist2D(p3, p5);
+  return vert / (2 * horiz);
+}
+
+function computeEyeAspectRatio(landmarks) {
+  if (!Array.isArray(landmarks) || landmarks.length < 388) return null;
+  const left = computeSingleEyeEAR(landmarks, LEFT_EYE_INDICES);
+  const right = computeSingleEyeEAR(landmarks, RIGHT_EYE_INDICES);
+  if (left == null && right == null) return null;
+  if (left == null) return right;
+  if (right == null) return left;
+  return (left + right) / 2;
+}
+
+/**
+ * Mouth Aspect Ratio (MAR) to detect driver yawning (fatigue indicator).
+ */
+function computeMouthAspectRatio(landmarks) {
+  if (!Array.isArray(landmarks) || landmarks.length < 309) return null;
+  const [leftCorner, rightCorner, upperInner, lowerInner] = MOUTH_INDICES.map((i) => landmarks[i]);
+  if (!leftCorner || !rightCorner || !upperInner || !lowerInner) return null;
+  const horiz = dist2D(leftCorner, rightCorner);
+  if (horiz <= 1e-6) return null;
+  return dist2D(upperInner, lowerInner) / horiz;
+}
+
+/**
+ * Compute PERCLOS P80 over a rolling window (default 60s).
+ * @param {Array<{ ts: number, closed: boolean }>} samples
+ * @param {number} nowMs
+ * @param {number} windowMs
+ */
+function computePerclos(samples, nowMs, windowMs = 60000) {
+  if (!Array.isArray(samples) || samples.length === 0) return 0;
+  const cutoff = nowMs - windowMs;
+  let total = 0;
+  let closedCount = 0;
+  for (const s of samples) {
+    if (s.ts >= cutoff) {
+      total++;
+      if (s.closed) closedCount++;
+    }
+  }
+  return total === 0 ? 0 : Math.round((closedCount / total) * 100);
+}
+
+/**
+ * Pure-JS YCbCr face & eye-strip contrast analyzer for offline / fallback mode.
+ */
+function analyzeEyeRegionCV(rgba, width, height, baselineContrast = null, cvDropRatio = 0.72) {
+  let minX = width;
+  let maxX = 0;
+  let minY = height;
+  let maxY = 0;
+  let skinCount = 0;
+
+  for (let y = 0; y < height; y += 2) {
+    for (let x = 0; x < width; x += 2) {
+      const idx = (y * width + x) * 4;
+      const r = rgba[idx];
+      const g = rgba[idx + 1];
+      const b = rgba[idx + 2];
+      const cb = 128 - 0.168736 * r - 0.331264 * g + 0.5 * b;
+      const cr = 128 + 0.5 * r - 0.418688 * g - 0.081312 * b;
+      const luma = 0.299 * r + 0.587 * g + 0.114 * b;
+      if (luma > 35 && cb >= 77 && cb <= 129 && cr >= 133 && cr <= 175) {
+        skinCount++;
+        if (x < minX) minX = x;
+        if (x > maxX) maxX = x;
+        if (y < minY) minY = y;
+        if (y > maxY) maxY = y;
+      }
+    }
+  }
+
+  const sampledPixels = (width * height) / 4;
+  if (skinCount < sampledPixels * 0.04 || maxX - minX < width * 0.14 || maxY - minY < height * 0.18) {
+    return {
+      faceDetected: false,
+      contrastScore: 0,
+      eyesClosed: false,
+      faceBox: null,
+    };
+  }
+
+  const boxW = maxX - minX;
+  const boxH = maxY - minY;
+  const eyeTop = Math.max(0, Math.floor(minY + boxH * 0.22));
+  const eyeBottom = Math.min(height - 1, Math.floor(minY + boxH * 0.46));
+  const eyeLeft = Math.max(0, Math.floor(minX + boxW * 0.16));
+  const eyeRight = Math.min(width - 1, Math.floor(minX + boxW * 0.84));
+
+  let sum = 0;
+  let sumSq = 0;
+  let count = 0;
+  let darkPixels = 0;
+  let avgSkinLuma = 0;
+
+  const cheekY = Math.min(height - 1, Math.floor(minY + boxH * 0.58));
+  let cheekCount = 0;
+  for (let x = eyeLeft; x <= eyeRight; x += 2) {
+    const idx = (cheekY * width + x) * 4;
+    avgSkinLuma += 0.299 * rgba[idx] + 0.587 * rgba[idx + 1] + 0.114 * rgba[idx + 2];
+    cheekCount++;
+  }
+  const cheekLuma = cheekCount > 0 ? avgSkinLuma / cheekCount : 120;
+
+  for (let y = eyeTop; y <= eyeBottom; y++) {
+    for (let x = eyeLeft; x <= eyeRight; x++) {
+      const idx = (y * width + x) * 4;
+      const luma = 0.299 * rgba[idx] + 0.587 * rgba[idx + 1] + 0.114 * rgba[idx + 2];
+      sum += luma;
+      sumSq += luma * luma;
+      if (luma < cheekLuma * 0.65) {
+        darkPixels++;
+      }
+      count++;
+    }
+  }
+
+  if (count === 0) {
+    return { faceDetected: true, contrastScore: 0, eyesClosed: false, faceBox: { x: minX, y: minY, w: boxW, h: boxH } };
+  }
+
+  const mean = sum / count;
+  const variance = Math.max(0, sumSq / count - mean * mean);
+  const stdDev = Math.sqrt(variance);
+  const darkRatio = darkPixels / count;
+  const contrastScore = stdDev * 0.6 + darkRatio * 100 * 0.4;
+
+  const threshold = baselineContrast ? baselineContrast * cvDropRatio : 16;
+  const eyesClosed = contrastScore < threshold;
+
+  return {
+    faceDetected: true,
+    contrastScore,
+    eyesClosed,
+    faceBox: {
+      x: minX,
+      y: minY,
+      w: boxW,
+      h: boxH,
+      eyeRect: { x: eyeLeft, y: eyeTop, w: eyeRight - eyeLeft, h: eyeBottom - eyeTop },
+    },
+  };
+}
+
+const FIRE_SENSITIVITY_PRESETS = {
+  low: { minRatio: 0.08, minFlicker: 10, extremeRatio: 0.30 },
+  medium: { minRatio: 0.045, minFlicker: 6, extremeRatio: 0.22 },
+  high: { minRatio: 0.02, minFlicker: 3.5, extremeRatio: 0.14 },
+};
+
+/**
+ * Çelik-inspired RGB + YCbCr + Temporal Flicker Fire Detector.
+ * Rejects static red shirts/signs and non-flame warm lighting.
+ */
+function analyzeFireFrame(rgba, prevLuma, width, height, sensitivity = 'medium') {
+  const preset = FIRE_SENSITIVITY_PRESETS[sensitivity] || FIRE_SENSITIVITY_PRESETS.medium;
+  const totalPixels = width * height;
+  const nextLuma = new Uint8Array(totalPixels);
+
+  let firePixels = 0;
+  let flickerSum = 0;
+  let sumX = 0;
+  let sumY = 0;
+
+  for (let i = 0, p = 0; p < totalPixels; i += 4, p++) {
+    const r = rgba[i];
+    const g = rgba[i + 1];
+    const b = rgba[i + 2];
+
+    const y = Math.round(0.299 * r + 0.587 * g + 0.114 * b);
+    const cb = 128 - 0.168736 * r - 0.331264 * g + 0.5 * b;
+    const cr = 128 + 0.5 * r - 0.418688 * g - 0.081312 * b;
+    nextLuma[p] = y;
+
+    const rgbDominant = r > 195 && r >= g && g > b && r - b > 105;
+    const outerFlame = y > cb && cr > y && cr - cb >= 38;
+    const hotCoreFlame = y > 175 && y > cb && cr >= 145 && cr - cb >= 60;
+    const ycbcrFire = outerFlame || hotCoreFlame;
+
+    if (rgbDominant && ycbcrFire) {
+      firePixels++;
+      const px = p % width;
+      const py = (p - px) / width;
+      sumX += px;
+      sumY += py;
+      if (prevLuma && prevLuma.length === totalPixels) {
+        flickerSum += Math.abs(y - prevLuma[p]);
+      }
+    }
+  }
+
+  const fireRatio = totalPixels > 0 ? firePixels / totalPixels : 0;
+  const flickerScore = firePixels > 0 ? flickerSum / firePixels : 0;
+  const hasPrev = Boolean(prevLuma && prevLuma.length === totalPixels);
+
+  const flameCondition =
+    fireRatio >= preset.extremeRatio ||
+    (fireRatio >= preset.minRatio && (!hasPrev || flickerScore >= preset.minFlicker));
+
+  const ratioStrength = Math.min(1, fireRatio / (preset.minRatio * 2.5));
+  const flickerStrength = hasPrev ? Math.min(1, flickerScore / (preset.minFlicker * 2)) : 0.7;
+  const confidence = flameCondition
+    ? Math.min(1, ratioStrength * 0.65 + flickerStrength * 0.35)
+    : ratioStrength * 0.4;
+
+  return {
+    fireDetected: flameCondition,
+    fireRatio,
+    flickerScore,
+    confidence,
+    nextLuma,
+    hotCenter: firePixels > 0 ? { x: sumX / firePixels / width, y: sumY / firePixels / height } : null,
+  };
+}
+
+/**
+ * Compute crash G-force magnitude from DeviceMotionEvent acceleration structures.
+ */
+function analyzeAcceleration(acc, accWithGravity, prevAccWithGravity = null) {
+  const G = 9.80665;
+  let linearG = 0;
+
+  if (acc && acc.x != null && acc.y != null && acc.z != null) {
+    linearG = Math.hypot(acc.x, acc.y, acc.z) / G;
+  }
+
+  let gravityDeltaG = 0;
+  if (accWithGravity && accWithGravity.x != null && accWithGravity.y != null && accWithGravity.z != null) {
+    const mag = Math.hypot(accWithGravity.x, accWithGravity.y, accWithGravity.z);
+    gravityDeltaG = Math.abs(mag - G) / G;
+
+    if (prevAccWithGravity && prevAccWithGravity.x != null) {
+      const jerkG =
+        Math.hypot(
+          accWithGravity.x - prevAccWithGravity.x,
+          accWithGravity.y - prevAccWithGravity.y,
+          accWithGravity.z - prevAccWithGravity.z
+        ) / G;
+      gravityDeltaG = Math.max(gravityDeltaG, jerkG * 0.85);
+    }
+  }
+
+  return {
+    gForce: Math.max(linearG, gravityDeltaG),
+  };
+}
+
+class VisionEngine {
+  constructor() {
+    this.video = null;
+    this.overlayCanvas = null;
+    this.workCanvas = null;
+    this.workCtx = null;
+    this.stream = null;
+    this.cameraReady = false;
+    this.facingMode = 'user';
+    this.faceLandmarker = null;
+    this.engineMode = 'cv-fallback'; // 'mediapipe' | 'cv-fallback' | 'virtual-hud'
+    this.baselineEAR = null;
+    this.baselineContrast = null;
+    this.calibratingSamples = [];
+    this.calibratingUntil = 0;
+    this.prevFireLuma = null;
+    this.fireSustainMs = 0;
+    this.lastFrameMs = 0;
+    this.perclosHistory = [];
+  }
+
+  async initCamera(videoEl, overlayCanvas, facingMode = this.facingMode) {
+    this.video = videoEl;
+    this.overlayCanvas = overlayCanvas;
+    this.facingMode = facingMode;
+
+    if (!this.workCanvas) {
+      this.workCanvas = document.createElement('canvas');
+      this.workCanvas.width = 160;
+      this.workCanvas.height = 120;
+      this.workCtx = this.workCanvas.getContext('2d', { willReadFrequently: true });
+    }
+
+    this.stopCamera();
+
+    if (!navigator.mediaDevices?.getUserMedia) {
+      this.engineMode = 'virtual-hud';
+      throw new Error('Camera API unavailable');
+    }
+
+    this.stream = await navigator.mediaDevices.getUserMedia({
+      video: {
+        facingMode,
+        width: { ideal: 640 },
+        height: { ideal: 480 },
+      },
+      audio: false,
+    });
+
+    this.video.srcObject = this.stream;
+    await this.video.play();
+    this.cameraReady = true;
+
+    this.#tryLoadMediaPipe().catch(() => {
+      this.engineMode = 'cv-fallback';
+    });
+  }
+
+  stopCamera() {
+    this.cameraReady = false;
+    if (this.stream) {
+      for (const track of this.stream.getTracks()) {
+        track.stop();
+      }
+      this.stream = null;
+    }
+    if (this.video) {
+      this.video.srcObject = null;
+    }
+  }
+
+  startCalibration(durationMs = 1500) {
+    this.calibratingSamples = [];
+    this.calibratingUntil = performance.now() + durationMs;
+  }
+
+  async #tryLoadMediaPipe() {
+    if (this.faceLandmarker) {
+      this.engineMode = 'mediapipe';
+      return;
+    }
+    const timeoutPromise = new Promise((_, reject) =>
+      setTimeout(() => reject(new Error('MediaPipe load timeout')), 6500)
+    );
+
+    const visionMod = await Promise.race([
+      import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm'),
+      timeoutPromise,
+    ]);
+    const { FaceLandmarker, FilesetResolver } = visionMod;
+    const filesetResolver = await Promise.race([
+      FilesetResolver.forVisionTasks(
+        'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm'
+      ),
+      timeoutPromise,
+    ]);
+    this.faceLandmarker = await Promise.race([
+      FaceLandmarker.createFromOptions(filesetResolver, {
+        baseOptions: {
+          modelAssetPath:
+            'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task',
+          delegate: 'GPU',
+        },
+        outputFaceBlendshapes: false,
+        runningMode: 'VIDEO',
+        numFaces: 1,
+      }),
+      timeoutPromise,
+    ]);
+    this.engineMode = 'mediapipe';
+  }
+
+  processFrame(config, nowPerfMs = performance.now(), simOptions = {}) {
+    const dt = this.lastFrameMs ? Math.max(0, Math.min(500, nowPerfMs - this.lastFrameMs)) : 33;
+    this.lastFrameMs = nowPerfMs;
+    const nowWallMs = Date.now();
+
+    const hasLiveVideo = Boolean(this.cameraReady && this.video && this.video.readyState >= 2 && this.workCtx);
+
+    if (!hasLiveVideo) {
+      // Draw crisp interactive Virtual HUD Driver Avatar when camera isn't active
+      this.#drawVirtualDriverHud({
+        eyesClosed: Boolean(simOptions.simEyesClosed),
+        simFire: Boolean(simOptions.simFire),
+        simAccident: Boolean(simOptions.simAccident),
+        nowPerfMs,
+      });
+
+      const simEar = simOptions.simEyesClosed ? 0.11 : 0.31;
+      this.#recordPerclos(nowWallMs, Boolean(simOptions.simEyesClosed));
+      return {
+        ready: true,
+        virtualMode: true,
+        engineMode: 'virtual-hud',
+        faceDetected: true,
+        eyesClosed: Boolean(simOptions.simEyesClosed),
+        ear: simEar,
+        mar: 0.18,
+        yawning: false,
+        perclos: computePerclos(this.perclosHistory, nowWallMs),
+        contrastScore: simOptions.simEyesClosed ? 9 : 29,
+        calibrationDone: false,
+        fireConfidence: simOptions.simFire ? 0.94 : 0,
+        fireTriggered: false,
+      };
+    }
+
+    const w = this.workCanvas.width;
+    const h = this.workCanvas.height;
+    this.workCtx.drawImage(this.video, 0, 0, w, h);
+    const frameData = this.workCtx.getImageData(0, 0, w, h).data;
+
+    let faceDetected = false;
+    let eyesClosed = false;
+    let ear = null;
+    let mar = null;
+    let yawning = false;
+    let contrastScore = 0;
+    let landmarks = null;
+    let cvBox = null;
+
+    if (config.enableEyeDetector) {
+      if (this.faceLandmarker && this.engineMode === 'mediapipe') {
+        try {
+          const result = this.faceLandmarker.detectForVideo(this.video, nowPerfMs);
+          if (result?.faceLandmarks?.length > 0) {
+            landmarks = result.faceLandmarks[0];
+            ear = computeEyeAspectRatio(landmarks);
+            mar = computeMouthAspectRatio(landmarks);
+            if (ear != null) {
+              faceDetected = true;
+              const effectiveThreshold = this.baselineEAR
+                ? Math.min(config.earThreshold, this.baselineEAR * 0.76)
+                : config.earThreshold;
+              eyesClosed = ear < effectiveThreshold;
+              yawning = mar != null && mar > 0.55;
+
+              if (nowPerfMs <= this.calibratingUntil) {
+                this.calibratingSamples.push({ type: 'ear', value: ear });
+              }
+            }
+          }
+        } catch {
+          this.engineMode = 'cv-fallback';
+        }
+      }
+
+      if (!faceDetected && this.engineMode !== 'mediapipe') {
+        const cv = analyzeEyeRegionCV(
+          frameData,
+          w,
+          h,
+          this.baselineContrast,
+          config.cvDropRatio
+        );
+        faceDetected = cv.faceDetected;
+        eyesClosed = cv.eyesClosed;
+        contrastScore = cv.contrastScore;
+        cvBox = cv.faceBox;
+
+        if (faceDetected && nowPerfMs <= this.calibratingUntil) {
+          this.calibratingSamples.push({ type: 'cv', value: contrastScore });
+        }
+      }
+    }
+
+    if (faceDetected) {
+      this.#recordPerclos(nowWallMs, eyesClosed);
+    }
+
+    let calibrationDone = false;
+    if (this.calibratingUntil > 0 && nowPerfMs > this.calibratingUntil) {
+      if (this.calibratingSamples.length >= 4) {
+        const firstType = this.calibratingSamples[0].type;
+        const avg =
+          this.calibratingSamples.reduce((s, item) => s + item.value, 0) /
+          this.calibratingSamples.length;
+        if (firstType === 'ear') {
+          this.baselineEAR = avg;
+        } else {
+          this.baselineContrast = avg;
+        }
+        calibrationDone = true;
+      }
+      this.calibratingUntil = 0;
+      this.calibratingSamples = [];
+    }
+
+    let fireConfidence = 0;
+    let fireTriggered = false;
+    let hotCenter = null;
+
+    if (config.enableFireDetector) {
+      const fire = analyzeFireFrame(
+        frameData,
+        this.prevFireLuma,
+        w,
+        h,
+        config.fireSensitivity
+      );
+      this.prevFireLuma = fire.nextLuma;
+      fireConfidence = fire.confidence;
+      hotCenter = fire.hotCenter;
+
+      if (fire.fireDetected) {
+        this.fireSustainMs += dt;
+        if (this.fireSustainMs >= (config.fireSustainSeconds ?? 2.5) * 1000) {
+          fireTriggered = true;
+          this.fireSustainMs = 0;
+        }
+      } else {
+        this.fireSustainMs = Math.max(0, this.fireSustainMs - dt * 1.5);
+      }
+    }
+
+    this.#drawOverlay({ landmarks, cvBox, eyesClosed, faceDetected, hotCenter, fireConfidence, w, h });
+
+    return {
+      ready: true,
+      virtualMode: false,
+      engineMode: this.engineMode,
+      faceDetected,
+      eyesClosed,
+      ear,
+      mar,
+      yawning,
+      perclos: computePerclos(this.perclosHistory, nowWallMs),
+      contrastScore,
+      calibrationDone,
+      fireConfidence,
+      fireTriggered,
+    };
+  }
+
+  #recordPerclos(ts, closed) {
+    this.perclosHistory.push({ ts, closed });
+    const cutoff = ts - 65000;
+    while (this.perclosHistory.length > 0 && this.perclosHistory[0].ts < cutoff) {
+      this.perclosHistory.shift();
+    }
+  }
+
+  #drawVirtualDriverHud({ eyesClosed, simFire, simAccident, nowPerfMs }) {
+    if (!this.overlayCanvas) return;
+    const cw = this.overlayCanvas.width || 640;
+    const ch = this.overlayCanvas.height || 480;
+    const ctx = this.overlayCanvas.getContext('2d');
+    if (!ctx) return;
+
+    ctx.fillStyle = '#060c18';
+    ctx.fillRect(0, 0, cw, ch);
+
+    // Subtle HUD telemetry grid
+    ctx.strokeStyle = 'rgba(56, 189, 248, 0.1)';
+    ctx.lineWidth = 1;
+    for (let x = 40; x < cw; x += 40) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x, ch);
+      ctx.stroke();
+    }
+    for (let y = 40; y < ch; y += 40) {
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(cw, y);
+      ctx.stroke();
+    }
+
+    const cx = cw / 2;
+    const cy = ch / 2 + 6;
+    const pulse = Math.sin(nowPerfMs / 350) * 3;
+
+    // Driver head silhouette outline
+    ctx.strokeStyle = simAccident ? '#ef4444' : eyesClosed ? '#f59e0b' : '#38bdf8';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, 92, 118, 0, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Eyes (open vs closed slit)
+    for (const ex of [cx - 38, cx + 38]) {
+      const ey = cy - 22;
+      ctx.strokeStyle = eyesClosed ? '#ef4444' : '#10b981';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      if (eyesClosed) {
+        ctx.moveTo(ex - 20, ey);
+        ctx.lineTo(ex + 20, ey);
+      } else {
+        ctx.ellipse(ex, ey, 20, 10 + pulse * 0.15, 0, 0, Math.PI * 2);
+      }
+      ctx.stroke();
+      if (!eyesClosed) {
+        ctx.fillStyle = '#10b981';
+        ctx.beginPath();
+        ctx.arc(ex, ey, 5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // Animated fire visualization when simulating fire
+    if (simFire) {
+      const fPulse = Math.sin(nowPerfMs / 85) * 10;
+      ctx.fillStyle = 'rgba(249, 115, 22, 0.45)';
+      ctx.beginPath();
+      ctx.arc(cx, ch - 70, 58 + fPulse, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#fb923c';
+      ctx.font = 'bold 16px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('FLAME FLICKER DETECTED', cx, ch - 65);
+      ctx.textAlign = 'start';
+    }
+  }
+
+  #drawOverlay({ landmarks, cvBox, eyesClosed, faceDetected, hotCenter, fireConfidence, w, h }) {
+    if (!this.overlayCanvas || !this.video) return;
+    const cw = this.overlayCanvas.width || 640;
+    const ch = this.overlayCanvas.height || 480;
+    const ctx = this.overlayCanvas.getContext('2d');
+    if (!ctx) return;
+
+    ctx.clearRect(0, 0, cw, ch);
+
+    if (landmarks && faceDetected) {
+      ctx.strokeStyle = eyesClosed ? '#ef4444' : '#10b981';
+      ctx.lineWidth = 2.2;
+      for (const eye of [LEFT_EYE_INDICES, RIGHT_EYE_INDICES]) {
+        ctx.beginPath();
+        eye.forEach((idx, i) => {
+          const pt = landmarks[idx];
+          const px = pt.x * cw;
+          const py = pt.y * ch;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        });
+        ctx.closePath();
+        ctx.stroke();
+      }
+    } else if (cvBox) {
+      const sx = cw / w;
+      const sy = ch / h;
+      ctx.strokeStyle = eyesClosed ? '#ef4444' : '#10b981';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(cvBox.x * sx, cvBox.y * sy, cvBox.w * sx, cvBox.h * sy);
+      if (cvBox.eyeRect) {
+        ctx.strokeStyle = eyesClosed ? '#f87171' : '#34d399';
+        ctx.strokeRect(
+          cvBox.eyeRect.x * sx,
+          cvBox.eyeRect.y * sy,
+          cvBox.eyeRect.w * sx,
+          cvBox.eyeRect.h * sy
+        );
+      }
+    }
+
+    if (hotCenter && fireConfidence > 0.35) {
+      const fx = hotCenter.x * cw;
+      const fy = hotCenter.y * ch;
+      ctx.strokeStyle = '#f97316';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(fx, fy, 34, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(249, 115, 22, 0.9)';
+      ctx.font = 'bold 13px sans-serif';
+      ctx.fillText(
+        `FLAME ${Math.round(fireConfidence * 100)}%`,
+        Math.max(8, fx - 40),
+        Math.max(20, fy - 42)
+      );
+    }
+  }
+}
+
+// === audio.js ===
+class AlarmAudioController {
+  constructor() {
+    this.ctx = null;
+    this.loopTimer = null;
+    this.activeType = null;
+    this.lastSpokenAt = 0;
+    this.vibrateTimer = null;
+  }
+
+  unlock() {
+    const AudioCtx = globalThis.AudioContext || globalThis.webkitAudioContext;
+    if (!AudioCtx) return;
+    if (!this.ctx) {
+      this.ctx = new AudioCtx();
+    }
+    if (this.ctx.state === 'suspended') {
+      this.ctx.resume().catch(() => {});
+    }
+  }
+
+  startAlarm({ sound = 'siren', volume = 0.88, vibrate = true, voiceText = '', lang = 'en' } = {}) {
+    this.unlock();
+    this.stopAlarm();
+    this.activeType = sound;
+
+    const triggerCycle = () => {
+      this.#playCycle(sound, volume);
+    };
+
+    triggerCycle();
+    const intervalMs = sound === 'pulse' ? 650 : sound === 'horn' ? 900 : 1100;
+    this.loopTimer = setInterval(triggerCycle, intervalMs);
+
+    if (vibrate && navigator.vibrate) {
+      const pattern = sound === 'fire' ? [400, 150, 400, 150, 600] : [500, 200, 500];
+      try {
+        navigator.vibrate(pattern);
+      } catch {
+        // Ignore
+      }
+      this.vibrateTimer = setInterval(() => {
+        try {
+          navigator.vibrate(pattern);
+        } catch {
+          // Ignore
+        }
+      }, 1800);
+    }
+
+    if (voiceText) {
+      this.speak(voiceText, lang, true);
+    }
+  }
+
+  stopAlarm() {
+    if (this.loopTimer) {
+      clearInterval(this.loopTimer);
+      this.loopTimer = null;
+    }
+    if (this.vibrateTimer) {
+      clearInterval(this.vibrateTimer);
+      this.vibrateTimer = null;
+    }
+    if (navigator.vibrate) {
+      try {
+        navigator.vibrate(0);
+      } catch {
+        // Ignore
+      }
+    }
+    this.activeType = null;
+  }
+
+  playTestBurst(sound = 'siren', volume = 0.88) {
+    this.unlock();
+    this.#playCycle(sound, volume);
+  }
+
+  speak(text, lang = 'en', force = false) {
+    if (!text || !globalThis.speechSynthesis) return;
+    const now = Date.now();
+    if (!force && now - this.lastSpokenAt < 4000) return;
+    this.lastSpokenAt = now;
+
+    try {
+      globalThis.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = lang === 'hi' ? 'hi-IN' : 'en-IN';
+      utter.rate = 1.05;
+      utter.pitch = 1.05;
+      utter.volume = 1.0;
+      globalThis.speechSynthesis.speak(utter);
+    } catch {
+      // Ignore synthesis unavailability
+    }
+  }
+
+  #playCycle(sound, volume) {
+    if (!this.ctx) return;
+    const ctx = this.ctx;
+    const now = ctx.currentTime;
+    const gain = ctx.createGain();
+    const vol = Math.max(0.05, Math.min(1, Number(volume) || 0.88));
+    gain.gain.setValueAtTime(0.001, now);
+    gain.connect(ctx.destination);
+
+    const osc = ctx.createOscillator();
+    osc.connect(gain);
+
+    if (sound === 'horn') {
+      const osc2 = ctx.createOscillator();
+      osc.type = 'sawtooth';
+      osc2.type = 'sawtooth';
+      osc.frequency.setValueAtTime(415, now);
+      osc2.frequency.setValueAtTime(520, now);
+      osc2.connect(gain);
+      gain.gain.exponentialRampToValueAtTime(vol * 0.65, now + 0.04);
+      gain.gain.setValueAtTime(vol * 0.65, now + 0.55);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.72);
+      osc.start(now);
+      osc2.start(now);
+      osc.stop(now + 0.74);
+      osc2.stop(now + 0.74);
+      return;
+    }
+
+    if (sound === 'pulse') {
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(1400, now);
+      gain.gain.exponentialRampToValueAtTime(vol * 0.6, now + 0.02);
+      gain.gain.setValueAtTime(vol * 0.6, now + 0.16);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+      gain.gain.setValueAtTime(0.001, now + 0.28);
+      gain.gain.exponentialRampToValueAtTime(vol * 0.6, now + 0.3);
+      gain.gain.setValueAtTime(vol * 0.6, now + 0.44);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+      osc.start(now);
+      osc.stop(now + 0.52);
+      return;
+    }
+
+    if (sound === 'fire') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(520, now);
+      osc.frequency.setValueAtTime(1040, now + 0.25);
+      osc.frequency.setValueAtTime(520, now + 0.5);
+      osc.frequency.setValueAtTime(1040, now + 0.75);
+      gain.gain.exponentialRampToValueAtTime(vol * 0.75, now + 0.03);
+      gain.gain.setValueAtTime(vol * 0.75, now + 0.95);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 1.03);
+      osc.start(now);
+      osc.stop(now + 1.05);
+      return;
+    }
+
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(660, now);
+    osc.frequency.linearRampToValueAtTime(1320, now + 0.48);
+    osc.frequency.linearRampToValueAtTime(660, now + 0.98);
+    gain.gain.exponentialRampToValueAtTime(vol * 0.85, now + 0.04);
+    gain.gain.setValueAtTime(vol * 0.85, now + 0.94);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 1.04);
+    osc.start(now);
+    osc.stop(now + 1.06);
+  }
+}
+
+// === geo-places.js ===
+const EARTH_RADIUS_KM = 6371;
+
+function haversineKm(lat1, lng1, lat2, lng2) {
+  const toRad = (deg) => (deg * Math.PI) / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLng = toRad(lng2 - lng1);
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return EARTH_RADIUS_KM * c;
+}
+
+function buildOverpassQuery(lat, lng, radiusMeters = 12000) {
+  const fLat = Number(lat).toFixed(5);
+  const fLng = Number(lng).toFixed(5);
+  return `[out:json][timeout:12];
+(
+  node["amenity"="police"](around:${radiusMeters},${fLat},${fLng});
+  way["amenity"="police"](around:${radiusMeters},${fLat},${fLng});
+  node["amenity"="fire_station"](around:${radiusMeters},${fLat},${fLng});
+  way["amenity"="fire_station"](around:${radiusMeters},${fLat},${fLng});
+  node["amenity"="hospital"](around:${radiusMeters},${fLat},${fLng});
+);
+out center 40;`;
+}
+
+function parseOverpassNearby(data, originLat, originLng) {
+  const police = [];
+  const fire = [];
+  const hospital = [];
+
+  for (const el of data?.elements || []) {
+    const tags = el.tags || {};
+    const lat = el.lat ?? el.center?.lat;
+    const lng = el.lon ?? el.center?.lon;
+    if (lat == null || lng == null) continue;
+
+    const rawPhone =
+      tags.phone || tags['contact:phone'] || tags['contact:mobile'] || tags['emergency:phone'] || '';
+    const cleanPhone = String(rawPhone).split(/[;,/]/)[0].trim();
+    const distanceKm = haversineKm(originLat, originLng, lat, lng);
+
+    const item = {
+      id: `${el.type}-${el.id}`,
+      name:
+        tags.name ||
+        tags['name:en'] ||
+        (tags.amenity === 'fire_station'
+          ? 'Nearby Fire Station'
+          : tags.amenity === 'police'
+            ? 'Nearby Police Station'
+            : 'Nearby Hospital'),
+      amenity: tags.amenity,
+      phone: cleanPhone,
+      address: [tags['addr:street'], tags['addr:suburb'], tags['addr:city']].filter(Boolean).join(', '),
+      lat,
+      lng,
+      distanceKm,
+      mapsUrl: `https://maps.google.com/?q=${lat.toFixed(5)},${lng.toFixed(5)}`,
+    };
+
+    if (tags.amenity === 'police') police.push(item);
+    else if (tags.amenity === 'fire_station') fire.push(item);
+    else if (tags.amenity === 'hospital') hospital.push(item);
+  }
+
+  const byDist = (a, b) => a.distanceKm - b.distanceKm;
+  police.sort(byDist);
+  fire.sort(byDist);
+  hospital.sort(byDist);
+
+  return { police, fire, hospital };
+}
+
+class GeoPlacesService {
+  constructor() {
+    this.watchId = null;
+    this.position = null;
+    this.nearby = { police: [], fire: [], hospital: [] };
+    this.lastLookupAt = 0;
+    this.lastLookupPos = null;
+    this.lookupStatus = 'idle';
+  }
+
+  startWatch(onUpdate) {
+    if (!navigator.geolocation) {
+      this.lookupStatus = 'offline';
+      onUpdate?.({ position: null, nearby: this.nearby, status: 'unavailable' });
+      return;
+    }
+
+    if (this.watchId != null) return;
+
+    this.watchId = navigator.geolocation.watchPosition(
+      (pos) => {
+        const speedKmh =
+          pos.coords.speed != null && pos.coords.speed >= 0
+            ? Math.round(pos.coords.speed * 3.6)
+            : null;
+        this.position = {
+          lat: pos.coords.latitude,
+          lng: pos.coords.longitude,
+          accuracy: Math.round(pos.coords.accuracy || 0),
+          speedKmh,
+          timestamp: pos.timestamp,
+        };
+        onUpdate?.({ position: this.position, nearby: this.nearby, status: this.lookupStatus });
+        this.maybeRefreshNearby(onUpdate);
+      },
+      () => {
+        onUpdate?.({ position: this.position, nearby: this.nearby, status: 'gps_denied' });
+      },
+      {
+        enableHighAccuracy: true,
+        maximumAge: 5000,
+        timeout: 12000,
+      }
+    );
+  }
+
+  stopWatch() {
+    if (this.watchId != null && navigator.geolocation) {
+      navigator.geolocation.clearWatch(this.watchId);
+      this.watchId = null;
+    }
+  }
+
+  async maybeRefreshNearby(onUpdate, force = false) {
+    if (!this.position) return this.nearby;
+
+    const now = Date.now();
+    const movedKm = this.lastLookupPos
+      ? haversineKm(
+          this.lastLookupPos.lat,
+          this.lastLookupPos.lng,
+          this.position.lat,
+          this.position.lng
+        )
+      : 999;
+
+    if (!force && now - this.lastLookupAt < 10 * 60 * 1000 && movedKm < 2) {
+      return this.nearby;
+    }
+
+    this.lookupStatus = 'searching';
+    onUpdate?.({ position: this.position, nearby: this.nearby, status: 'searching' });
+
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 7000);
+      const query = buildOverpassQuery(this.position.lat, this.position.lng, 15000);
+      const resp = await fetch('https://overpass-api.de/api/interpreter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+        body: `data=${encodeURIComponent(query)}`,
+        signal: controller.signal,
+      });
+      clearTimeout(timer);
+      if (!resp.ok) throw new Error(`Overpass ${resp.status}`);
+      const json = await resp.json();
+      this.nearby = parseOverpassNearby(json, this.position.lat, this.position.lng);
+      this.lastLookupAt = now;
+      this.lastLookupPos = { lat: this.position.lat, lng: this.position.lng };
+      this.lookupStatus = 'ready';
+    } catch {
+      this.lookupStatus = 'offline';
+    }
+
+    onUpdate?.({ position: this.position, nearby: this.nearby, status: this.lookupStatus });
+    return this.nearby;
+  }
+
+  getMapsSearchUrl(kind = 'police') {
+    const query = kind === 'fire' ? 'fire+station+near+me' : 'police+station+near+me';
+    if (this.position) {
+      return `https://www.google.com/maps/search/${query}/@${this.position.lat.toFixed(5)},${this.position.lng.toFixed(5)},14z`;
+    }
+    return `https://www.google.com/maps/search/${query}`;
+  }
+}
+
+// === dispatcher.js ===
+function normalizeTelPhone(phone) {
+  return String(phone || '').replace(/[^\d+]/g, '');
+}
+
+function normalizeWaPhone(phone) {
+  return String(phone || '').replace(/[^\d]/g, '');
+}
+
+function buildActionUrls(channel, phone, message) {
+  const telPhone = normalizeTelPhone(phone);
+  const waPhone = normalizeWaPhone(phone);
+  const encodedMsg = encodeURIComponent(message || '');
+
+  if (channel === 'call') {
+    return { url: `tel:${telPhone}`, displayPhone: telPhone };
+  }
+  if (channel === 'whatsapp') {
+    return { url: `https://wa.me/${waPhone}?text=${encodedMsg}`, displayPhone: telPhone };
+  }
+  if (channel === 'sms') {
+    return { url: `sms:${telPhone}?body=${encodedMsg}`, displayPhone: telPhone };
+  }
+  return { url: '', displayPhone: telPhone };
+}
+
+function resolveServiceTarget(serviceType, fallbackNumber, nearbyList, preferNearby) {
+  const nearest = Array.isArray(nearbyList) && nearbyList.length > 0 ? nearbyList[0] : null;
+  const hasLocalPhone = Boolean(preferNearby && nearest?.phone);
+  const chosenPhone = hasLocalPhone ? nearest.phone : fallbackNumber;
+  return {
+    phone: normalizeTelPhone(chosenPhone),
+    stationName: nearest?.name || (serviceType === 'fire' ? 'Fire Brigade' : 'Police Control'),
+    distanceKm: nearest?.distanceKm ?? null,
+    usedFallback: !hasLocalPhone,
+    mapsUrl: nearest?.mapsUrl || '',
+  };
+}
+
+function buildDispatchPlan({
+  triggerType,
+  detail,
+  durationSec,
+  config,
+  position,
+  nearby,
+  now = new Date(),
+}) {
+  const eventLabels = {
+    drowsy: 'DROWSY DRIVER UNRESPONSIVE',
+    accident: 'VEHICLE ACCIDENT / IMPACT',
+    fire: 'VEHICLE FIRE EMERGENCY',
+  };
+
+  const eventType = eventLabels[triggerType] || 'DRIVER EMERGENCY';
+  const message = formatEmergencyMessage(config, {
+    eventType,
+    detail,
+    duration: durationSec,
+    lat: position?.lat ?? null,
+    lng: position?.lng ?? null,
+    time: now.toLocaleTimeString(),
+  });
+
+  const rules = config.routing?.[triggerType] || config.routing?.drowsy || {};
+  const actions = [];
+
+  const addServiceCall = (serviceKey, label, targetInfo) => {
+    if (!targetInfo.phone) return;
+    const { url } = buildActionUrls('call', targetInfo.phone, message);
+    actions.push({
+      id: `${serviceKey}-call-${actions.length + 1}`,
+      category: 'emergency_service',
+      channel: 'call',
+      label,
+      subtitle:
+        targetInfo.distanceKm != null
+          ? `${targetInfo.stationName} (${targetInfo.distanceKm.toFixed(1)} km)`
+          : targetInfo.stationName,
+      phone: targetInfo.phone,
+      url,
+      mapsUrl: targetInfo.mapsUrl,
+      message,
+      status: 'pending',
+    });
+  };
+
+  if (triggerType === 'fire' && rules.callFire) {
+    const fireTarget = resolveServiceTarget(
+      'fire',
+      config.fireNumber || '101',
+      nearby?.fire,
+      config.preferNearbyStationPhone
+    );
+    addServiceCall('fire', 'Call Fire Brigade', fireTarget);
+  }
+
+  if (rules.callPolice) {
+    const policeTarget = resolveServiceTarget(
+      'police',
+      config.policeNumber || '112',
+      nearby?.police,
+      config.preferNearbyStationPhone
+    );
+    addServiceCall('police', 'Call Nearby Police', policeTarget);
+  }
+
+  if (rules.callAmbulance) {
+    const ambPhone = normalizeTelPhone(config.ambulanceNumber || '108');
+    if (ambPhone) {
+      addServiceCall('ambulance', 'Call Ambulance', {
+        phone: ambPhone,
+        stationName: 'Medical Emergency',
+        distanceKm: nearby?.hospital?.[0]?.distanceKm ?? null,
+        mapsUrl: nearby?.hospital?.[0]?.mapsUrl || '',
+      });
+    }
+  }
+
+  for (const contact of config.contacts || []) {
+    if (!contact.phone) continue;
+    if (rules.callRelatives && contact.call) {
+      const { url } = buildActionUrls('call', contact.phone, message);
+      actions.push({
+        id: `${contact.id}-call`,
+        category: 'relative',
+        channel: 'call',
+        label: `Call ${contact.name}`,
+        subtitle: contact.relation || 'Relative',
+        phone: normalizeTelPhone(contact.phone),
+        url,
+        message,
+        status: 'pending',
+      });
+    }
+  }
+
+  for (const contact of config.contacts || []) {
+    if (!contact.phone) continue;
+    if (rules.whatsappRelatives && contact.whatsapp) {
+      const { url } = buildActionUrls('whatsapp', contact.phone, message);
+      actions.push({
+        id: `${contact.id}-whatsapp`,
+        category: 'relative',
+        channel: 'whatsapp',
+        label: `WhatsApp ${contact.name}`,
+        subtitle: contact.relation || 'Relative',
+        phone: normalizeTelPhone(contact.phone),
+        url,
+        message,
+        status: 'pending',
+      });
+    }
+    if (rules.smsRelatives && contact.sms) {
+      const { url } = buildActionUrls('sms', contact.phone, message);
+      actions.push({
+        id: `${contact.id}-sms`,
+        category: 'relative',
+        channel: 'sms',
+        label: `SMS ${contact.name}`,
+        subtitle: contact.relation || 'Relative',
+        phone: normalizeTelPhone(contact.phone),
+        url,
+        message,
+        status: 'pending',
+      });
+    }
+  }
+
+  if (triggerType !== 'fire' && rules.callFire) {
+    const fireTarget = resolveServiceTarget(
+      'fire',
+      config.fireNumber || '101',
+      nearby?.fire,
+      config.preferNearbyStationPhone
+    );
+    addServiceCall('fire', 'Call Fire Brigade', fireTarget);
+  }
+
+  return {
+    id: `sos-${now.getTime()}`,
+    triggerType,
+    eventType,
+    detail,
+    message,
+    createdAt: now.toISOString(),
+    location: position ? { lat: position.lat, lng: position.lng } : null,
+    actions,
+  };
+}
+
+async function executeDispatchPlan(plan, config) {
+  const hasNativeBridge = Boolean(globalThis.AndroidSafetyBridge);
+  const mode =
+    config.automationMode === 'android_native' || (hasNativeBridge && config.automationMode !== 'safe_test')
+      ? 'android_native'
+      : config.automationMode || 'safe_test';
+
+  if (mode === 'safe_test') {
+    for (const action of plan.actions) {
+      action.status = 'simulated';
+    }
+    return { mode, cloudResult: null };
+  }
+
+  if (mode === 'android_native' && hasNativeBridge) {
+    try {
+      const resJson = globalThis.AndroidSafetyBridge.dispatchEmergency(
+        JSON.stringify({
+          eventType: plan.eventType,
+          message: plan.message,
+          actions: plan.actions,
+        })
+      );
+      const parsed = resJson ? JSON.parse(resJson) : {};
+      for (const action of plan.actions) {
+        action.status = parsed.ok ? 'launched' : 'ready';
+      }
+      return { mode, nativeResult: parsed };
+    } catch {
+      for (const action of plan.actions) {
+        action.status = 'ready';
+      }
+      return { mode, nativeResult: { ok: false } };
+    }
+  }
+
+  if (mode === 'cloud_relay') {
+    const endpoint = config.relay?.endpointUrl || '/api/dispatch';
+    try {
+      const resp = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          event: plan.eventType,
+          detail: plan.detail,
+          message: plan.message,
+          location: plan.location,
+          webhookUrl: config.relay?.webhookUrl || '',
+          twilio: {
+            accountSid: config.relay?.twilioAccountSid || '',
+            authToken: config.relay?.twilioAuthToken || '',
+            smsFrom: config.relay?.twilioSmsFrom || '',
+            whatsappFrom: config.relay?.twilioWhatsappFrom || '',
+          },
+          actions: plan.actions.map((a) => ({
+            channel: a.channel,
+            label: a.label,
+            phone: a.phone,
+            message: a.message,
+          })),
+        }),
+      });
+      const json = await resp.json();
+      if (json.ok) {
+        for (const action of plan.actions) {
+          const match = (json.results || []).find(
+            (r) => r.channel === action.channel && (r.target === action.label || !r.target)
+          );
+          action.status = match?.ok ? 'sent_cloud' : 'ready';
+        }
+      } else {
+        for (const action of plan.actions) {
+          action.status = 'ready';
+        }
+      }
+      return { mode, cloudResult: json };
+    } catch (err) {
+      for (const action of plan.actions) {
+        action.status = 'ready';
+      }
+      return { mode, cloudResult: { ok: false, error: err.message } };
+    }
+  }
+
+  for (const action of plan.actions) {
+    action.status = 'ready';
+  }
+  const firstCall = plan.actions.find((a) => a.channel === 'call');
+  if (firstCall && typeof globalThis.document !== 'undefined') {
+    try {
+      const a = document.createElement('a');
+      a.href = firstCall.url;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      firstCall.status = 'launched';
+    } catch {
+      // User can tap the card in the Dispatch Queue
+    }
+  }
+
+  return { mode, cloudResult: null };
+}
+
+// === app.js ===
+const RING_CIRCUMFERENCE = 2 * Math.PI * 52;
+
+let config = loadConfig();
+const machine = new SafetyStateMachine();
+const vision = new VisionEngine();
+const audio = new AlarmAudioController();
+const geo = new GeoPlacesService();
+
+let monitoringLoopId = null;
+let driveActive = false;
+let simEyeClosedHold = false;
+let simEyeClosedToggle = false;
+let simFireActiveUntil = 0;
+let simAccidentActiveUntil = 0;
+let lastPerclosWarnAt = 0;
+let motionAttached = false;
+let prevAccGravity = null;
+let peakG = 0;
+let lastPeakResetMs = 0;
+let activePlan = null;
+let wakeLock = null;
+let pendingUpdateInfo = null;
+const APP_VERSION = '2.0.0';
+const GITHUB_REPO = 'usae4544-art/rakshadrive-ai';
+const eventLogs = [];
+
+const $ = (id) => document.getElementById(id);
+
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function showToast(msg) {
+  const el = $('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('visible');
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => el.classList.remove('visible'), 3200);
+}
+
+function addLog(message, level = 'info') {
+  const entry = {
+    time: new Date().toLocaleTimeString(),
+    message,
+    level,
+  };
+  eventLogs.unshift(entry);
+  if (eventLogs.length > 80) eventLogs.pop();
+  renderLogs();
+}
+
+function renderLogs() {
+  const list = $('eventLogList');
+  if (!list) return;
+  if (eventLogs.length === 0) {
+    list.innerHTML = '<div class="meta-sub">No safety events logged yet.</div>';
+    return;
+  }
+  list.innerHTML = eventLogs
+    .map(
+      (item) =>
+        `<div class="log-item ${escapeHtml(item.level)}"><strong>${escapeHtml(item.time)}</strong> — ${escapeHtml(item.message)}</div>`
+    )
+    .join('');
+}
+
+function applyLanguage() {
+  const lang = config.language || 'en';
+  document.querySelectorAll('[data-i18n]').forEach((el) => {
+    const key = el.getAttribute('data-i18n');
+    if (key) el.textContent = t(lang, key);
+  });
+  document.querySelectorAll('.lang-btn').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.lang === lang);
+  });
+  $('btnSimEyeToggle').textContent = simEyeClosedToggle
+    ? t(lang, 'toggleEyeSimOn')
+    : t(lang, 'toggleEyeSimOff');
+  updateTopModeBadge();
+  updateStatusUI();
+}
+
+function updateTopModeBadge() {
+  const badge = $('modeBadge');
+  if (!badge) return;
+  const mode = globalThis.AndroidSafetyBridge && config.automationMode === 'android_native'
+    ? 'android_native'
+    : config.automationMode || 'safe_test';
+  badge.className = `mode-pill ${mode}`;
+  const lang = config.language || 'en';
+  if (mode === 'safe_test') badge.textContent = t(lang, 'safeTestBadge');
+  else if (mode === 'device_links') badge.textContent = t(lang, 'liveModeBadge');
+  else if (mode === 'android_native') badge.textContent = t(lang, 'nativeModeBadge');
+  else badge.textContent = t(lang, 'cloudModeBadge');
+}
+
+function switchTab(tabName) {
+  document.querySelectorAll('.tab-btn').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.tab === tabName);
+  });
+  document.querySelectorAll('.tab-panel').forEach((panel) => {
+    panel.classList.toggle('active', panel.id === `tab-${tabName}`);
+  });
+}
+
+function updateStatusUI() {
+  const lang = config.language || 'en';
+  const banner = $('statusBanner');
+  const title = $('statusTitle');
+  const sub = $('statusSub');
+  const graceEl = $('graceCounter');
+  const cancelWrap = $('emergencyCancelWrap');
+  const cancelBtn = $('btnCancelEmergency');
+  const toggleBtn = $('btnToggleDrive');
+
+  banner.className = `status-banner state-${machine.state}`;
+  toggleBtn.textContent = driveActive ? t(lang, 'stopDriving') : t(lang, 'startDriving');
+  toggleBtn.className = driveActive ? 'btn btn-danger' : 'btn btn-primary';
+
+  $('lblAlarmAt').textContent = `${config.eyeAlarmSeconds.toFixed(1)}s`;
+  $('lblCallAt').textContent = `${config.eyeCallSeconds.toFixed(1)}s`;
+
+  document.body.classList.remove('flash-red', 'flash-fire');
+
+  const stateMap = {
+    [STATES.IDLE]: ['statusIdle', 'EAR + PERCLOS eye tracker, crash G-sensor & YCbCr flame monitor ready.'],
+    [STATES.MONITORING]: ['statusMonitoring', `Alarm @ ${config.eyeAlarmSeconds}s • Auto-SOS @ ${config.eyeCallSeconds}s`],
+    [STATES.EYES_CLOSING]: ['statusEyesClosing', 'Keep your eyes on the road!'],
+    [STATES.DROWSY_ALARM]: ['statusDrowsyAlarm', `Auto-call & WhatsApp triggers at ${config.eyeCallSeconds}s!`],
+    [STATES.ESCALATION_GRACE]: ['statusEscalationGrace', machine.pendingDetail || 'Preparing emergency calls & WhatsApp!'],
+    [STATES.ACCIDENT_GRACE]: ['statusAccidentGrace', machine.pendingDetail || 'Crash impact detected!'],
+    [STATES.FIRE_GRACE]: ['statusFireGrace', machine.pendingDetail || 'Fire / flame detected!'],
+    [STATES.EMERGENCY_ACTIVE]: ['statusEmergencyActive', machine.activeEmergency?.detail || 'Check Alerts & Queue tab'],
+  };
+
+  const [titleKey, subtitleText] = stateMap[machine.state] || stateMap[STATES.IDLE];
+  title.textContent = t(lang, titleKey);
+  sub.textContent = subtitleText;
+
+  if (machine.isGraceState()) {
+    graceEl.classList.remove('hidden');
+    graceEl.textContent = `${(machine.graceRemainingMs / 1000).toFixed(1)}s`;
+  } else {
+    graceEl.classList.add('hidden');
+  }
+
+  const showCancel =
+    machine.state === STATES.DROWSY_ALARM ||
+    machine.isGraceState() ||
+    machine.state === STATES.EMERGENCY_ACTIVE;
+  cancelWrap.classList.toggle('hidden', !showCancel);
+
+  if (machine.state === STATES.EMERGENCY_ACTIVE) {
+    cancelBtn.textContent = t(lang, 'resetEmergencyBtn');
+    cancelBtn.className = 'btn btn-danger btn-giant';
+  } else if (machine.isGraceState()) {
+    cancelBtn.textContent = t(lang, 'falseAlarmBtn');
+    cancelBtn.className = 'btn btn-amber btn-giant';
+  } else {
+    cancelBtn.textContent = t(lang, 'awakeBtn');
+    cancelBtn.className = 'btn btn-amber btn-giant';
+  }
+
+  if (config.screenFlash) {
+    if (
+      machine.state === STATES.FIRE_GRACE ||
+      (machine.state === STATES.EMERGENCY_ACTIVE && machine.activeEmergency?.triggerType === 'fire')
+    ) {
+      document.body.classList.add('flash-fire');
+    } else if (
+      machine.state === STATES.DROWSY_ALARM ||
+      machine.state === STATES.ESCALATION_GRACE ||
+      machine.state === STATES.ACCIDENT_GRACE ||
+      machine.state === STATES.EMERGENCY_ACTIVE
+    ) {
+      document.body.classList.add('flash-red');
+    }
+  }
+
+  const closedSec = machine.eyeClosedMs / 1000;
+  $('eyeClosedTimeText').textContent = `${closedSec.toFixed(1)}s`;
+  const ratio = Math.min(1, closedSec / Math.max(1, config.eyeCallSeconds));
+  const ring = $('ringProgress');
+  ring.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - ratio));
+  if (closedSec >= config.eyeAlarmSeconds) ring.style.stroke = '#ef4444';
+  else if (closedSec >= 0.4) ring.style.stroke = '#f59e0b';
+  else ring.style.stroke = '#10b981';
+}
+
+function handleStateEvents(events) {
+  const lang = config.language || 'en';
+  for (const ev of events) {
+    if (ev.type === 'DROWSY_ALARM_STARTED') {
+      addLog(`3s+ Eye-Closed Alarm started (${ev.closedSec.toFixed(1)}s)`, 'warn');
+      try {
+        globalThis.AndroidSafetyBridge?.boostAlarmVolume?.();
+      } catch {
+        // Ignore
+      }
+      audio.startAlarm({
+        sound: config.alarmSound,
+        volume: config.alarmVolume,
+        vibrate: config.vibrateEnabled,
+        voiceText: config.voiceAlerts ? t(lang, 'voiceDrowsy') : '',
+        lang,
+      });
+    } else if (ev.type === 'DRIVER_RECOVERED') {
+      addLog('Driver eyes opened — alarm cleared', 'info');
+      audio.stopAlarm();
+    } else if (ev.type === 'GRACE_STARTED') {
+      const soundChoice = ev.triggerType === 'fire' ? 'fire' : config.alarmSound;
+      const voiceKey =
+        ev.triggerType === 'fire'
+          ? 'voiceFire'
+          : ev.triggerType === 'accident'
+            ? 'voiceAccident'
+            : 'voiceEscalation';
+      addLog(`Grace countdown (${ev.graceSeconds}s): ${ev.detail}`, ev.triggerType === 'fire' ? 'fire' : 'danger');
+      try {
+        globalThis.AndroidSafetyBridge?.boostAlarmVolume?.();
+      } catch {
+        // Ignore
+      }
+      audio.startAlarm({
+        sound: soundChoice,
+        volume: config.alarmVolume,
+        vibrate: config.vibrateEnabled,
+        voiceText: config.voiceAlerts ? t(lang, voiceKey) : '',
+        lang,
+      });
+    } else if (ev.type === 'DISPATCH_EMERGENCY') {
+      dispatchEmergency(ev);
+    } else if (ev.type === 'ALERT_CANCELLED') {
+      addLog(`Alert cancelled by driver (from ${ev.previousState})`, 'info');
+      audio.stopAlarm();
+    }
+  }
+}
+
+async function dispatchEmergency(ev) {
+  const lang = config.language || 'en';
+  if (!audio.activeType) {
+    audio.startAlarm({
+      sound: ev.triggerType === 'fire' ? 'fire' : config.alarmSound,
+      volume: config.alarmVolume,
+      vibrate: config.vibrateEnabled,
+      voiceText: '',
+      lang,
+    });
+  }
+
+  const plan = buildDispatchPlan({
+    triggerType: ev.triggerType,
+    detail: ev.detail,
+    durationSec: ev.durationSec,
+    config,
+    position: geo.position,
+    nearby: geo.nearby,
+  });
+  activePlan = plan;
+  addLog(
+    `EMERGENCY DISPATCHED [${plan.eventType}] — ${plan.actions.length} actions queued`,
+    ev.triggerType === 'fire' ? 'fire' : 'danger'
+  );
+
+  const execRes = await executeDispatchPlan(plan, config);
+  if (execRes.cloudResult) {
+    addLog(
+      execRes.cloudResult.ok
+        ? 'Cloud Relay executed automatic messages/calls.'
+        : `Cloud Relay note: ${execRes.cloudResult.error || 'Not configured; use queue buttons.'}`,
+      execRes.cloudResult.ok ? 'info' : 'warn'
+    );
+  }
+
+  renderDispatchQueue();
+  switchTab('dispatch');
+  showToast(`${plan.eventType} — ${plan.actions.length} actions ready!`);
+}
+
+function renderDispatchQueue() {
+  const list = $('dispatchQueueList');
+  const msgBox = $('dispatchMessageBox');
+  const copyBtn = $('btnCopySosMsg');
+  const resetBtn = $('btnResetQueue');
+  const badge = $('queueBadge');
+
+  if (!activePlan) {
+    badge.classList.add('hidden');
+    msgBox.classList.add('hidden');
+    copyBtn.classList.add('hidden');
+    resetBtn.classList.add('hidden');
+    list.innerHTML = `<p class="meta-sub">${escapeHtml(t(config.language, 'dispatchEmpty'))}</p>`;
+    return;
+  }
+
+  badge.textContent = String(activePlan.actions.length);
+  badge.classList.remove('hidden');
+  msgBox.textContent = activePlan.message;
+  msgBox.classList.remove('hidden');
+  copyBtn.classList.remove('hidden');
+  resetBtn.classList.remove('hidden');
+
+  if (activePlan.actions.length === 0) {
+    list.innerHTML = '<p class="meta-sub">No actions enabled in routing matrix. Enable contacts or services in Customize.</p>';
+    return;
+  }
+
+  list.innerHTML = activePlan.actions
+    .map((act) => {
+      const btnText =
+        act.channel === 'call' ? 'Call Now' : act.channel === 'whatsapp' ? 'Send WhatsApp' : 'Send SMS';
+      const btnClass =
+        act.channel === 'call' ? 'btn-danger' : act.channel === 'whatsapp' ? 'btn-primary' : 'btn-sky';
+      return `
+        <div class="action-card">
+          <div>
+            <div style="font-weight:750;">${escapeHtml(act.label)} <span class="status-tag ${escapeHtml(act.status)}">${escapeHtml(act.status.toUpperCase())}</span></div>
+            <div class="meta-sub">${escapeHtml(act.subtitle)} • ${escapeHtml(act.phone)}</div>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-sm ${btnClass}" href="${escapeHtml(act.url)}">${btnText}</a>
+            ${act.mapsUrl ? `<a class="btn btn-sm" href="${escapeHtml(act.mapsUrl)}">Maps</a>` : ''}
+          </div>
+        </div>
+      `;
+    })
+    .join('');
+}
+
+function updateGeoUI({ position, nearby, status }) {
+  if (position) {
+    $('gpsCoordsText').textContent = `${position.lat.toFixed(5)}, ${position.lng.toFixed(5)}`;
+    $('gpsAccuracyText').textContent = `Accuracy ±${position.accuracy}m • Nearby: ${status}`;
+    $('speedValue').textContent = position.speedKmh != null ? `${position.speedKmh} km/h` : '-- km/h';
+  }
+
+  const police = nearby?.police?.[0];
+  const fire = nearby?.fire?.[0];
+
+  if (police) {
+    $('nearestPoliceName').textContent = `${police.name} (${police.distanceKm.toFixed(1)} km)`;
+    $('nearestPoliceMeta').textContent = police.phone
+      ? `Phone: ${police.phone}`
+      : `No local phone listed — fallback ${config.policeNumber}`;
+    $('btnCallPoliceQuick').href = `tel:${config.preferNearbyStationPhone && police.phone ? police.phone : config.policeNumber}`;
+    $('btnMapPoliceQuick').href = police.mapsUrl;
+  } else {
+    $('nearestPoliceName').textContent = `Fallback: ${config.policeNumber}`;
+    $('nearestPoliceMeta').textContent =
+      status === 'searching' ? 'Searching nearby stations...' : 'Tap Maps to view nearby stations';
+    $('btnCallPoliceQuick').href = `tel:${config.policeNumber}`;
+    $('btnMapPoliceQuick').href = geo.getMapsSearchUrl('police');
+  }
+
+  if (fire) {
+    $('nearestFireName').textContent = `${fire.name} (${fire.distanceKm.toFixed(1)} km)`;
+    $('nearestFireMeta').textContent = fire.phone
+      ? `Phone: ${fire.phone}`
+      : `No local phone listed — fallback ${config.fireNumber}`;
+    $('btnCallFireQuick').href = `tel:${config.preferNearbyStationPhone && fire.phone ? fire.phone : config.fireNumber}`;
+    $('btnMapFireQuick').href = fire.mapsUrl;
+  } else {
+    $('nearestFireName').textContent = `Fallback: ${config.fireNumber}`;
+    $('nearestFireMeta').textContent =
+      status === 'searching' ? 'Searching nearby stations...' : 'Tap Maps to view fire brigades';
+    $('btnCallFireQuick').href = `tel:${config.fireNumber}`;
+    $('btnMapFireQuick').href = geo.getMapsSearchUrl('fire');
+  }
+
+  renderNearbyDetailList(nearby);
+}
+
+function renderNearbyDetailList(nearby) {
+  const container = $('nearbyListDetail');
+  if (!container) return;
+  const rows = [
+    ...(nearby?.police || []).slice(0, 3).map((s) => ({ ...s, kind: 'Police' })),
+    ...(nearby?.fire || []).slice(0, 3).map((s) => ({ ...s, kind: 'Fire Brigade' })),
+    ...(nearby?.hospital || []).slice(0, 2).map((s) => ({ ...s, kind: 'Hospital' })),
+  ];
+  if (rows.length === 0) {
+    container.innerHTML = '<div class="meta-sub">Nearby GPS stations will appear here once GPS locks.</div>';
+    return;
+  }
+  container.innerHTML = rows
+    .map(
+      (s) => `
+      <div class="action-card">
+        <div>
+          <div style="font-weight:700;">[${escapeHtml(s.kind)}] ${escapeHtml(s.name)}</div>
+          <div class="meta-sub">${s.distanceKm.toFixed(2)} km away ${s.phone ? `• ${escapeHtml(s.phone)}` : ''} ${s.address ? `• ${escapeHtml(s.address)}` : ''}</div>
+        </div>
+        <div class="btn-row">
+          ${s.phone ? `<a class="btn btn-sm btn-danger" href="tel:${escapeHtml(s.phone)}">Call</a>` : ''}
+          <a class="btn btn-sm" href="${escapeHtml(s.mapsUrl)}">Maps</a>
+        </div>
+      </div>`
+    )
+    .join('');
+}
+
+function attachMotionSensor() {
+  if (motionAttached || typeof globalThis.DeviceMotionEvent === 'undefined') return;
+  globalThis.addEventListener('devicemotion', (ev) => {
+    if (!driveActive || !config.enableAccidentDetector) return;
+    const { gForce } = analyzeAcceleration(
+      ev.acceleration,
+      ev.accelerationIncludingGravity,
+      prevAccGravity
+    );
+    if (ev.accelerationIncludingGravity?.x != null) {
+      prevAccGravity = {
+        x: ev.accelerationIncludingGravity.x,
+        y: ev.accelerationIncludingGravity.y,
+        z: ev.accelerationIncludingGravity.z,
+      };
+    }
+
+    const now = Date.now();
+    if (gForce > peakG || now - lastPeakResetMs > 2000) {
+      peakG = gForce;
+      lastPeakResetMs = now;
+    }
+
+    $('gForceValue').textContent = `${peakG.toFixed(2)}G / ${config.accidentThresholdG.toFixed(1)}G`;
+    const pct = Math.min(100, (peakG / config.accidentThresholdG) * 100);
+    const bar = $('gForceBar');
+    bar.style.width = `${pct}%`;
+    bar.style.backgroundColor = pct >= 100 ? '#ef4444' : pct >= 65 ? '#f59e0b' : '#10b981';
+
+    if (gForce >= config.accidentThresholdG) {
+      const events = machine.triggerAccident({ gForce, nowMs: now }, config);
+      handleStateEvents(events);
+      updateStatusUI();
+    }
+  });
+  motionAttached = true;
+  $('motionStatusText').textContent = t(config.language, 'motionActive');
+}
+
+async function enableMotionPermission() {
+  audio.unlock();
+  if (
+    typeof globalThis.DeviceMotionEvent !== 'undefined' &&
+    typeof globalThis.DeviceMotionEvent.requestPermission === 'function'
+  ) {
+    try {
+      const perm = await globalThis.DeviceMotionEvent.requestPermission();
+      if (perm === 'granted') {
+        attachMotionSensor();
+        showToast('Crash accelerometer enabled!');
+      } else {
+        showToast('Motion permission denied — Sim Accident still works.');
+      }
+    } catch {
+      showToast('Motion permission unavailable here.');
+    }
+  } else {
+    attachMotionSensor();
+    showToast('Crash sensor listener active.');
+  }
+}
+
+async function startDriveGuard() {
+  audio.unlock();
+  driveActive = true;
+  const startEvents = machine.start(Date.now());
+  handleStateEvents(startEvents);
+  addLog('RakshaDrive monitoring started', 'info');
+
+  geo.startWatch(updateGeoUI);
+  attachMotionSensor();
+  try {
+    globalThis.AndroidSafetyBridge?.setMonitoringActive?.(true);
+  } catch {
+    // Web browser mode
+  }
+
+  try {
+    if (navigator.wakeLock?.request) {
+      wakeLock = await navigator.wakeLock.request('screen');
+    }
+  } catch {
+    // Optional wake lock
+  }
+
+  try {
+    await vision.initCamera($('cameraVideo'), $('overlayCanvas'), vision.facingMode);
+    $('detectorModeChip').textContent = 'Camera Active';
+  } catch {
+    $('detectorModeChip').textContent = 'Virtual HUD + Sensors';
+    showToast('Camera unavailable — Virtual Driver HUD & Sensor Sim active!');
+  }
+
+  if (monitoringLoopId) clearInterval(monitoringLoopId);
+  monitoringLoopId = setInterval(runMonitoringTick, 80);
+  updateStatusUI();
+}
+
+function stopDriveGuard() {
+  driveActive = false;
+  simEyeClosedHold = false;
+  simEyeClosedToggle = false;
+  $('btnSimEyeToggle').textContent = t(config.language, 'toggleEyeSimOff');
+
+  if (monitoringLoopId) {
+    clearInterval(monitoringLoopId);
+    monitoringLoopId = null;
+  }
+  vision.stopCamera();
+  geo.stopWatch();
+  audio.stopAlarm();
+  try {
+    globalThis.AndroidSafetyBridge?.setMonitoringActive?.(false);
+  } catch {
+    // Web browser mode
+  }
+  if (wakeLock) {
+    wakeLock.release().catch(() => {});
+    wakeLock = null;
+  }
+
+  machine.stop();
+  $('detectorModeChip').textContent = 'Standby';
+  $('eyeStateChip').textContent = 'NO FACE';
+  $('eyeStateChip').className = 'hud-chip';
+  addLog('RakshaDrive monitoring stopped', 'info');
+  updateStatusUI();
+}
+
+function runMonitoringTick() {
+  const now = Date.now();
+  const perfNow = performance.now();
+  const lang = config.language || 'en';
+  const simEyes = simEyeClosedHold || simEyeClosedToggle;
+
+  const frame = vision.processFrame(config, perfNow, {
+    simEyesClosed: simEyes,
+    simFire: now < simFireActiveUntil,
+    simAccident: now < simAccidentActiveUntil,
+  });
+
+  if (frame.calibrationDone) {
+    showToast(t(lang, 'calibratedMsg'));
+    addLog('Personalized open-eye EAR baseline calibrated', 'info');
+  }
+
+  if (frame.ready) {
+    $('detectorModeChip').textContent =
+      frame.engineMode === 'mediapipe'
+        ? 'AI 468-pt EAR'
+        : frame.engineMode === 'virtual-hud'
+          ? 'Virtual HUD Ready'
+          : 'Built-in CV Tracker';
+    $('earScoreChip').textContent =
+      frame.ear != null ? `EAR: ${frame.ear.toFixed(2)}` : `CV: ${Math.round(frame.contrastScore)}`;
+  }
+
+  // PERCLOS 60s fatigue meter + yawn indicator
+  const perclos = frame.perclos ?? 0;
+  $('perclosValue').textContent = `${perclos}%`;
+  const perclosBar = $('perclosBar');
+  perclosBar.style.width = `${Math.min(100, perclos * 2)}%`;
+  perclosBar.style.backgroundColor =
+    perclos >= (config.perclosWarnPercent || 25) ? '#ef4444' : perclos >= 12 ? '#f59e0b' : '#10b981';
+
+  if (frame.yawning) {
+    $('yawnStatusText').textContent = 'Yawn detected — fatigue rising';
+  } else if (perclos >= (config.perclosWarnPercent || 25)) {
+    $('yawnStatusText').textContent = 'High 60s PERCLOS fatigue!';
+    if (now - lastPerclosWarnAt > 45000 && config.voiceAlerts) {
+      lastPerclosWarnAt = now;
+      audio.speak(t(lang, 'voicePerclos'), lang);
+      addLog(`PERCLOS fatigue warning (${perclos}%)`, 'warn');
+    }
+  } else {
+    $('yawnStatusText').textContent = 'Alertness optimal';
+  }
+
+  // Fire readout & trigger
+  const firePct = Math.round((frame.fireConfidence || 0) * 100);
+  $('fireScoreValue').textContent = `${firePct}%`;
+  const fireBar = $('fireScoreBar');
+  fireBar.style.width = `${firePct}%`;
+  fireBar.style.backgroundColor = firePct >= 65 ? '#f97316' : firePct >= 35 ? '#f59e0b' : '#10b981';
+
+  if (frame.fireTriggered && config.enableFireDetector) {
+    const fEvents = machine.triggerFire({ confidence: frame.fireConfidence, nowMs: now }, config);
+    handleStateEvents(fEvents);
+  }
+
+  const faceDetected = simEyes ? true : frame.faceDetected;
+  const eyesClosed = simEyes ? true : frame.eyesClosed;
+
+  const eyeChip = $('eyeStateChip');
+  if (!faceDetected) {
+    eyeChip.textContent = t(lang, 'eyeStateNoFace');
+    eyeChip.className = 'hud-chip';
+  } else if (eyesClosed) {
+    eyeChip.textContent = t(lang, 'eyeStateClosed');
+    eyeChip.className = 'hud-chip closed';
+  } else {
+    eyeChip.textContent = t(lang, 'eyeStateOpen');
+    eyeChip.className = 'hud-chip open';
+  }
+
+  const eyeEvents = machine.stepEyeObservation({ faceDetected, eyesClosed, nowMs: now }, config);
+  handleStateEvents(eyeEvents);
+
+  const graceEvents = machine.tickGrace(now);
+  handleStateEvents(graceEvents);
+
+  updateStatusUI();
+}
+
+function renderContacts() {
+  const container = $('contactsList');
+  if (!container) return;
+  if (config.contacts.length === 0) {
+    container.innerHTML = '<div class="meta-sub">No relatives added yet. Add an emergency contact below.</div>';
+    return;
+  }
+  container.innerHTML = config.contacts
+    .map(
+      (c, idx) => `
+      <div class="contact-row">
+        <div>
+          <div style="font-weight:750;">${escapeHtml(c.name)} <span class="meta-sub">(${escapeHtml(c.relation)})</span></div>
+          <div class="meta-sub">${escapeHtml(c.phone)}</div>
+        </div>
+        <div class="btn-row">
+          <label class="check-row"><input type="checkbox" data-contact-idx="${idx}" data-field="call" ${c.call ? 'checked' : ''} /> Call</label>
+          <label class="check-row"><input type="checkbox" data-contact-idx="${idx}" data-field="whatsapp" ${c.whatsapp ? 'checked' : ''} /> WhatsApp</label>
+          <label class="check-row"><input type="checkbox" data-contact-idx="${idx}" data-field="sms" ${c.sms ? 'checked' : ''} /> SMS</label>
+          <button type="button" class="btn btn-sm btn-danger" data-delete-contact="${idx}">Remove</button>
+        </div>
+      </div>`
+    )
+    .join('');
+
+  container.querySelectorAll('input[data-contact-idx]').forEach((inp) => {
+    inp.addEventListener('change', (e) => {
+      const idx = Number(e.target.dataset.contactIdx);
+      const field = e.target.dataset.field;
+      if (config.contacts[idx]) {
+        config.contacts[idx][field] = e.target.checked;
+        config = saveConfig(config);
+      }
+    });
+  });
+
+  container.querySelectorAll('button[data-delete-contact]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      const idx = Number(e.target.dataset.deleteContact);
+      config.contacts.splice(idx, 1);
+      config = saveConfig(config);
+      renderContacts();
+      showToast('Contact removed.');
+    });
+  });
+}
+
+function renderRoutingTable() {
+  const tbody = $('routingTableBody');
+  if (!tbody) return;
+  const rows = [
+    { key: 'drowsy', label: 'Eyes Closed (Escalation)' },
+    { key: 'accident', label: 'Accident / Crash' },
+    { key: 'fire', label: 'Fire / Flame' },
+  ];
+  const cols = [
+    'callRelatives',
+    'whatsappRelatives',
+    'smsRelatives',
+    'callPolice',
+    'callFire',
+    'callAmbulance',
+  ];
+
+  tbody.innerHTML = rows
+    .map(
+      (r) => `
+      <tr>
+        <td>${escapeHtml(r.label)}</td>
+        ${cols
+          .map(
+            (c) => `
+          <td>
+            <input type="checkbox" data-route-trigger="${r.key}" data-route-col="${c}" ${config.routing[r.key]?.[c] ? 'checked' : ''} />
+          </td>`
+          )
+          .join('')}
+      </tr>`
+    )
+    .join('');
+}
+
+function populateSettingsInputs() {
+  $('cfgCountryPreset').value = config.countryPreset || 'IN';
+  $('cfgPoliceNumber').value = config.policeNumber;
+  $('cfgFireNumber').value = config.fireNumber;
+  $('cfgAmbulanceNumber').value = config.ambulanceNumber;
+  $('cfgPreferNearby').checked = config.preferNearbyStationPhone;
+
+  $('cfgDriverName').value = config.driverName;
+  $('cfgVehicleInfo').value = config.vehicleInfo;
+  $('cfgBloodGroup').value = config.bloodGroup;
+
+  $('cfgEyeAlarmSec').value = config.eyeAlarmSeconds;
+  $('cfgEyeCallSec').value = config.eyeCallSeconds;
+  $('cfgGraceSec').value = config.graceSeconds;
+  $('cfgEarThreshold').value = config.earThreshold;
+
+  $('cfgEnableEye').checked = config.enableEyeDetector;
+  $('cfgEnableAccident').checked = config.enableAccidentDetector;
+  $('cfgEnableFire').checked = config.enableFireDetector;
+  $('cfgAccidentG').value = config.accidentThresholdG;
+  $('cfgFireSens').value = config.fireSensitivity;
+  $('cfgFireSustain').value = config.fireSustainSeconds;
+
+  $('cfgAlarmSound').value = config.alarmSound;
+  $('cfgAlarmVolume').value = config.alarmVolume;
+  $('lblVolumePct').textContent = `${Math.round(config.alarmVolume * 100)}%`;
+  $('cfgVoiceAlerts').checked = config.voiceAlerts;
+  $('cfgScreenFlash').checked = config.screenFlash;
+  $('cfgVibrate').checked = config.vibrateEnabled;
+
+  $('cfgAutomationMode').value = config.automationMode;
+  $('cfgRelayEndpoint').value = config.relay.endpointUrl;
+  $('cfgWebhookUrl').value = config.relay.webhookUrl;
+  $('cfgTwilioSid').value = config.relay.twilioAccountSid;
+  $('cfgTwilioToken').value = config.relay.twilioAuthToken;
+  $('cfgTwilioSmsFrom').value = config.relay.twilioSmsFrom;
+  $('cfgTwilioWaFrom').value = config.relay.twilioWhatsappFrom;
+  $('cfgMessageTemplate').value = config.messageTemplate;
+
+  renderContacts();
+  renderRoutingTable();
+  updateTopModeBadge();
+  updateGeoUI({ position: geo.position, nearby: geo.nearby, status: geo.lookupStatus });
+}
+
+function readSettingsFromInputs() {
+  const next = {
+    ...config,
+    countryPreset: $('cfgCountryPreset').value,
+    policeNumber: $('cfgPoliceNumber').value.trim() || '112',
+    fireNumber: $('cfgFireNumber').value.trim() || '101',
+    ambulanceNumber: $('cfgAmbulanceNumber').value.trim() || '108',
+    preferNearbyStationPhone: $('cfgPreferNearby').checked,
+    driverName: $('cfgDriverName').value.trim() || 'Driver',
+    vehicleInfo: $('cfgVehicleInfo').value.trim() || 'Car',
+    bloodGroup: $('cfgBloodGroup').value.trim(),
+    eyeAlarmSeconds: Number($('cfgEyeAlarmSec').value),
+    eyeCallSeconds: Number($('cfgEyeCallSec').value),
+    graceSeconds: Number($('cfgGraceSec').value),
+    earThreshold: Number($('cfgEarThreshold').value),
+    enableEyeDetector: $('cfgEnableEye').checked,
+    enableAccidentDetector: $('cfgEnableAccident').checked,
+    enableFireDetector: $('cfgEnableFire').checked,
+    accidentThresholdG: Number($('cfgAccidentG').value),
+    fireSensitivity: $('cfgFireSens').value,
+    fireSustainSeconds: Number($('cfgFireSustain').value),
+    alarmSound: $('cfgAlarmSound').value,
+    alarmVolume: Number($('cfgAlarmVolume').value),
+    voiceAlerts: $('cfgVoiceAlerts').checked,
+    screenFlash: $('cfgScreenFlash').checked,
+    vibrateEnabled: $('cfgVibrate').checked,
+    automationMode: $('cfgAutomationMode').value,
+    messageTemplate: $('cfgMessageTemplate').value,
+    relay: {
+      endpointUrl: $('cfgRelayEndpoint').value.trim() || '/api/dispatch',
+      webhookUrl: $('cfgWebhookUrl').value.trim(),
+      twilioAccountSid: $('cfgTwilioSid').value.trim(),
+      twilioAuthToken: $('cfgTwilioToken').value.trim(),
+      twilioSmsFrom: $('cfgTwilioSmsFrom').value.trim(),
+      twilioWhatsappFrom: $('cfgTwilioWaFrom').value.trim(),
+    },
+  };
+
+  document.querySelectorAll('input[data-route-trigger]').forEach((chk) => {
+    const trig = chk.dataset.routeTrigger;
+    const col = chk.dataset.routeCol;
+    if (next.routing[trig]) {
+      next.routing[trig][col] = chk.checked;
+    }
+  });
+
+  config = saveConfig(next);
+  populateSettingsInputs();
+  updateStatusUI();
+}
+
+function bindEvents() {
+  document.querySelectorAll('.tab-btn').forEach((btn) => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+
+  document.querySelectorAll('.lang-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      config.language = btn.dataset.lang;
+      config = saveConfig(config);
+      applyLanguage();
+    });
+  });
+
+  $('btnToggleDrive').addEventListener('click', () => {
+    if (driveActive) stopDriveGuard();
+    else startDriveGuard();
+  });
+
+  $('btnEnableMotion').addEventListener('click', enableMotionPermission);
+
+  $('btnCancelEmergency').addEventListener('click', () => {
+    const events = machine.cancelAlert(Date.now());
+    simEyeClosedHold = false;
+    simEyeClosedToggle = false;
+    simFireActiveUntil = 0;
+    simAccidentActiveUntil = 0;
+    $('btnSimEyeToggle').textContent = t(config.language, 'toggleEyeSimOff');
+    handleStateEvents(events);
+    updateStatusUI();
+  });
+
+  $('btnCalibrate').addEventListener('click', () => {
+    if (!driveActive) {
+      showToast('Start RakshaDrive first to calibrate camera eyes.');
+      return;
+    }
+    vision.startCalibration(1500);
+    showToast(t(config.language, 'calibratingMsg'));
+  });
+
+  $('btnFlipCamera').addEventListener('click', async () => {
+    vision.facingMode = vision.facingMode === 'user' ? 'environment' : 'user';
+    if (driveActive) {
+      try {
+        await vision.initCamera($('cameraVideo'), $('overlayCanvas'), vision.facingMode);
+        showToast(`Switched to ${vision.facingMode === 'user' ? 'Front' : 'Rear'} camera`);
+      } catch {
+        showToast('Could not switch camera — Virtual HUD stays active.');
+      }
+    } else {
+      showToast(`Next start will use ${vision.facingMode === 'user' ? 'Front' : 'Rear'} camera`);
+    }
+  });
+
+  const holdBtn = $('btnHoldEyeSim');
+  const startHold = (e) => {
+    e.preventDefault();
+    if (!driveActive) startDriveGuard();
+    simEyeClosedHold = true;
+  };
+  const endHold = () => {
+    simEyeClosedHold = false;
+  };
+  holdBtn.addEventListener('pointerdown', startHold);
+  holdBtn.addEventListener('pointerup', endHold);
+  holdBtn.addEventListener('pointerleave', endHold);
+  holdBtn.addEventListener('pointercancel', endHold);
+
+  $('btnSimEyeToggle').addEventListener('click', () => {
+    if (!driveActive) startDriveGuard();
+    simEyeClosedToggle = !simEyeClosedToggle;
+    $('btnSimEyeToggle').textContent = simEyeClosedToggle
+      ? t(config.language, 'toggleEyeSimOn')
+      : t(config.language, 'toggleEyeSimOff');
+  });
+
+  $('btnSimAccident').addEventListener('click', () => {
+    audio.unlock();
+    if (!driveActive) startDriveGuard();
+    simAccidentActiveUntil = Date.now() + 6000;
+    const events = machine.triggerAccident({ gForce: 4.5, nowMs: Date.now() }, config);
+    handleStateEvents(events);
+    updateStatusUI();
+  });
+
+  $('btnSimFire').addEventListener('click', () => {
+    audio.unlock();
+    if (!driveActive) startDriveGuard();
+    simFireActiveUntil = Date.now() + 6000;
+    const events = machine.triggerFire({ confidence: 0.94, nowMs: Date.now() }, config);
+    handleStateEvents(events);
+    updateStatusUI();
+  });
+
+  $('btnManualSos').addEventListener('click', () => {
+    audio.unlock();
+    const events = machine.triggerManualSos('accident', Date.now());
+    handleStateEvents(events);
+    updateStatusUI();
+  });
+
+  $('btnManualFireSos').addEventListener('click', () => {
+    audio.unlock();
+    const events = machine.triggerManualSos('fire', Date.now());
+    handleStateEvents(events);
+    updateStatusUI();
+  });
+
+  $('btnRefreshNearby').addEventListener('click', async () => {
+    if (!geo.position) {
+      geo.startWatch(updateGeoUI);
+      showToast('Requesting GPS coordinates...');
+      return;
+    }
+    showToast('Refreshing nearby Police & Fire Brigade...');
+    await geo.maybeRefreshNearby(updateGeoUI, true);
+  });
+
+  $('btnCopySosMsg').addEventListener('click', async () => {
+    if (!activePlan) return;
+    try {
+      await navigator.clipboard.writeText(activePlan.message);
+      showToast('SOS message copied to clipboard.');
+    } catch {
+      showToast('Select and copy the message box above.');
+    }
+  });
+
+  $('btnResetQueue').addEventListener('click', () => {
+    const events = machine.cancelAlert(Date.now());
+    activePlan = null;
+    handleStateEvents(events);
+    renderDispatchQueue();
+    updateStatusUI();
+  });
+
+  $('btnClearLog').addEventListener('click', () => {
+    eventLogs.length = 0;
+    renderLogs();
+  });
+
+  $('btnAddContact').addEventListener('click', () => {
+    const name = $('newContactName').value.trim();
+    const relation = $('newContactRelation').value.trim() || 'Relative';
+    const phone = $('newContactPhone').value.trim();
+    if (!name || !phone) {
+      showToast('Please enter both Name and Phone number.');
+      return;
+    }
+    config.contacts.push({
+      id: `rel-${Date.now()}`,
+      name,
+      relation,
+      phone,
+      call: $('newContactCall').checked,
+      whatsapp: $('newContactWa').checked,
+      sms: $('newContactSms').checked,
+    });
+    config = saveConfig(config);
+    $('newContactName').value = '';
+    $('newContactRelation').value = '';
+    $('newContactPhone').value = '';
+    renderContacts();
+    showToast(`Added ${name} to emergency contacts.`);
+  });
+
+  $('cfgCountryPreset').addEventListener('change', (e) => {
+    const preset = COUNTRY_PRESETS[e.target.value];
+    if (preset && e.target.value !== 'CUSTOM') {
+      $('cfgPoliceNumber').value = preset.policeNumber;
+      $('cfgFireNumber').value = preset.fireNumber;
+      $('cfgAmbulanceNumber').value = preset.ambulanceNumber;
+      readSettingsFromInputs();
+    }
+  });
+
+  ['cfgPoliceNumber', 'cfgFireNumber', 'cfgAmbulanceNumber', 'cfgPreferNearby'].forEach((id) => {
+    $(id).addEventListener('change', readSettingsFromInputs);
+  });
+
+  $('cfgAlarmVolume').addEventListener('input', (e) => {
+    $('lblVolumePct').textContent = `${Math.round(Number(e.target.value) * 100)}%`;
+  });
+
+  $('btnTestAlarm').addEventListener('click', () => {
+    audio.playTestBurst($('cfgAlarmSound').value, Number($('cfgAlarmVolume').value));
+  });
+
+  $('btnSaveSettings').addEventListener('click', () => {
+    readSettingsFromInputs();
+    showToast(t(config.language, 'settingsSavedMsg'));
+    addLog('Custom settings saved', 'info');
+  });
+
+  $('btnResetDefaults').addEventListener('click', () => {
+    $('resetConfirmBar').classList.remove('hidden');
+  });
+
+  $('btnConfirmResetNo').addEventListener('click', () => {
+    $('resetConfirmBar').classList.add('hidden');
+  });
+
+  $('btnConfirmResetYes').addEventListener('click', () => {
+    $('resetConfirmBar').classList.add('hidden');
+    config = saveConfig(createDefaultConfig());
+    populateSettingsInputs();
+    applyLanguage();
+    showToast('Settings reset to defaults.');
+  });
+
+  $('btnExportJson').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(config, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'rakshadrive-settings.json';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+
+  $('inputImportJson').addEventListener('change', async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      config = saveConfig(JSON.parse(text));
+      populateSettingsInputs();
+      applyLanguage();
+      showToast('Settings imported successfully!');
+    } catch {
+      showToast('Invalid JSON settings file.');
+    }
+    e.target.value = '';
+  });
+}
+
+function registerServiceWorkerSafe() {
+  if (
+    'serviceWorker' in navigator &&
+    (location.protocol === 'https:' ||
+      location.hostname === 'localhost' ||
+      location.hostname === '127.0.0.1')
+  ) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+}
+
+function compareSemver(a, b) {
+  const pa = String(a || '').replace(/^v/i, '').split('.').map((n) => parseInt(n, 10) || 0);
+  const pb = String(b || '').replace(/^v/i, '').split('.').map((n) => parseInt(n, 10) || 0);
+  for (let i = 0; i < 3; i++) {
+    if ((pa[i] || 0) > (pb[i] || 0)) return 1;
+    if ((pa[i] || 0) < (pb[i] || 0)) return -1;
+  }
+  return 0;
+}
+
+function showUpdateBanner(info) {
+  pendingUpdateInfo = info;
+  $('updateBannerTitle').textContent = `RakshaDrive AI ${info.version} Update Ready!`;
+  $('updateBannerNotes').textContent = info.notes || 'Tap Update Now to install the latest release from GitHub.';
+  $('updateBanner').classList.remove('hidden');
+}
+
+async function checkForAppUpdate(manual = false) {
+  if (globalThis.AndroidSafetyBridge?.checkForUpdates) {
+    try {
+      globalThis.AndroidSafetyBridge.checkForUpdates(manual);
+      if (manual) showToast('Checking GitHub Releases for updates...');
+      return;
+    } catch {
+      // Fallback to fetch
+    }
+  }
+
+  try {
+    if (manual) showToast('Checking GitHub Releases...');
+    const resp = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/releases/latest`, {
+      headers: { Accept: 'application/vnd.github+json' },
+    });
+    if (!resp.ok) {
+      if (manual) showToast('No published release found yet on GitHub.');
+      return;
+    }
+    const rel = await resp.json();
+    const latestTag = rel.tag_name || '';
+    const apkAsset = (rel.assets || []).find((a) => String(a.name || '').endsWith('.apk'));
+    const currentVer = globalThis.AndroidSafetyBridge?.getAppVersion?.() || APP_VERSION;
+
+    if (compareSemver(latestTag, currentVer) > 0) {
+      showUpdateBanner({
+        version: latestTag,
+        notes: (rel.body || '').slice(0, 140),
+        downloadUrl: apkAsset?.browser_download_url || rel.html_url,
+      });
+    } else if (manual) {
+      showToast(`You are on the latest version (v${currentVer}).`);
+    }
+  } catch {
+    if (manual) showToast('Unable to reach GitHub Releases right now.');
+  }
+}
+
+function refreshNativePermissionUI() {
+  const box = $('nativePermSummary');
+  if (!box) return;
+  if (!globalThis.AndroidSafetyBridge?.getPermissionStatus) {
+    box.textContent = `Web / PWA Mode (v${APP_VERSION}) • Install the Android APK from GitHub Releases for background SMS, direct CALL_PHONE & in-app updates.`;
+    return;
+  }
+  try {
+    const status = JSON.parse(globalThis.AndroidSafetyBridge.getPermissionStatus());
+    const ver = status.version || APP_VERSION;
+    const fmt = (ok) => (ok ? '✓' : '✕');
+    box.innerHTML =
+      `<strong>Android APK v${escapeHtml(ver)}</strong> • Camera ${fmt(status.camera)} • GPS ${fmt(status.location)} • Auto-Call ${fmt(status.call)} • Auto-SMS ${fmt(status.sms)} • Notifications ${fmt(status.notifications)} • APK Updates ${fmt(status.installPackages)}`;
+  } catch {
+    box.textContent = `Android APK v${APP_VERSION} connected.`;
+  }
+}
+
+function registerNativeCallbacks() {
+  globalThis.onNativeCrashImpact = (gForce) => {
+    if (!driveActive || !config.enableAccidentDetector) return;
+    const val = Number(gForce) || 0;
+    if (val >= config.accidentThresholdG) {
+      const events = machine.triggerAccident({ gForce: val, nowMs: Date.now() }, config);
+      handleStateEvents(events);
+      updateStatusUI();
+    }
+  };
+
+  globalThis.onNativeUpdateInfo = (rawJson) => {
+    try {
+      const info = typeof rawJson === 'string' ? JSON.parse(rawJson) : rawJson;
+      if (info.hasUpdate) {
+        showUpdateBanner(info);
+      } else if (info.manual) {
+        showToast(info.message || `Up to date (v${info.currentVersion || APP_VERSION})`);
+      }
+    } catch {
+      // Ignore malformed payload
+    }
+  };
+
+  globalThis.onNativePermissions = () => {
+    refreshNativePermissionUI();
+  };
+}
+
+function init() {
+  registerNativeCallbacks();
+  populateSettingsInputs();
+  applyLanguage();
+  renderLogs();
+  renderDispatchQueue();
+  bindEvents();
+  refreshNativePermissionUI();
+  registerServiceWorkerSafe();
+
+  $('modeBadge').style.cursor = 'pointer';
+  $('modeBadge').title = 'Tap to toggle Safe Test / Live Mode';
+  $('modeBadge').addEventListener('click', () => {
+    const hasNative = Boolean(globalThis.AndroidSafetyBridge);
+    const liveMode = hasNative ? 'android_native' : 'device_links';
+    config.automationMode = config.automationMode === 'safe_test' ? liveMode : 'safe_test';
+    config = saveConfig(config);
+    populateSettingsInputs();
+    updateTopModeBadge();
+    showToast(`Switched to ${config.automationMode === 'safe_test' ? 'Safe Test Mode' : 'Live Auto-Emergency Mode'}`);
+  });
+
+  $('btnCheckUpdateTop')?.addEventListener('click', () => checkForAppUpdate(true));
+  $('btnCheckUpdatesSettings')?.addEventListener('click', () => checkForAppUpdate(true));
+  $('btnGrantAllPerms')?.addEventListener('click', () => {
+    if (globalThis.AndroidSafetyBridge?.requestAllPermissions) {
+      globalThis.AndroidSafetyBridge.requestAllPermissions();
+    } else {
+      enableMotionPermission();
+      geo.startWatch(updateGeoUI);
+      showToast('Requested browser GPS & motion sensor permissions.');
+    }
+  });
+  $('btnInstallUpdateNow')?.addEventListener('click', () => {
+    if (!pendingUpdateInfo) return;
+    if (globalThis.AndroidSafetyBridge?.downloadAndInstallUpdate) {
+      globalThis.AndroidSafetyBridge.downloadAndInstallUpdate(
+        pendingUpdateInfo.downloadUrl,
+        pendingUpdateInfo.version
+      );
+      showToast('Downloading APK update...');
+    } else if (pendingUpdateInfo.downloadUrl) {
+      location.href = pendingUpdateInfo.downloadUrl;
+    }
+  });
+  $('btnDismissUpdate')?.addEventListener('click', () => {
+    $('updateBanner').classList.add('hidden');
+  });
+
+  // Silent background check for GitHub Releases update on startup
+  setTimeout(() => checkForAppUpdate(false), 2500);
+}
+
+init();
+})();
+  </script>
+</body>
+</html>
