@@ -67,7 +67,10 @@ class SafetyLogicTest {
         assertEquals(SafetyState.ESCALATION_GRACE, sm.state)
         assertTrue(events.any { it is SafetyEvent.GraceStarted })
 
-        val dispatch = sm.tickGrace(10600L)
+        val dispatch = mutableListOf<SafetyEvent>()
+        for (t in 8500L..10500L step 500L) {
+            dispatch.addAll(sm.tickGrace(t))
+        }
         assertEquals(SafetyState.EMERGENCY_ACTIVE, sm.state)
         assertTrue(dispatch.any { it is SafetyEvent.DispatchEmergency && it.triggerType == "drowsy" })
     }
