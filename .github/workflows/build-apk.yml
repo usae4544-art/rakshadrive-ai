@@ -59,10 +59,10 @@ jobs:
               -dname "CN=RakshaDrive AI, O=RakshaDrive, C=IN"
           fi
 
-      - name: Build signed Release APK
+      - name: Run Kotlin unit tests & build signed Release APK
         working-directory: android-app
         run: |
-          gradle assembleRelease \
+          gradle testReleaseUnitTest assembleRelease \
             -Pandroid.injected.signing.store.file="$HOME/.android/rakshadrive-release.jks" \
             -Pandroid.injected.signing.store.password="${{ secrets.KEYSTORE_PASSWORD || 'rakshadrive2026' }}" \
             -Pandroid.injected.signing.key.alias="${{ secrets.KEY_ALIAS || 'rakshadrive' }}" \
